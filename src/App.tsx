@@ -34,6 +34,7 @@ const ic = {
 };
 
 const EN: Record<string, string> = {
+  "বিশেষজ্ঞ": "Specialties",
   "খুঁজুন": "Search",
   "শিডিউল": "Schedule",
   "প্রোফাইল": "Profile",
@@ -866,7 +867,7 @@ function HomeScreen({ lang, onLang, onOpen, onBook, district, setDistrict }: { l
             </button>
           )}
         </label>
-        <div className="grid w-full grid-cols-4 gap-2">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4" role="group" aria-label={t("বিশেষজ্ঞ")}>
           {SPECIALTIES.map((s) => {
             const on = spec === s.label;
             return (
@@ -875,7 +876,7 @@ function HomeScreen({ lang, onLang, onOpen, onBook, district, setDistrict }: { l
                 type="button"
                 aria-pressed={on}
                 onClick={() => setSpec(on ? null : s.label)}
-                className={`flex min-w-0 flex-col items-center gap-2 rounded-2xl border px-1 py-3 transition ${on ? "border-[#155eef] bg-[#eff4ff]" : "border-[#eaecf0] bg-white hover:border-[#b2ccff]"}`}
+                className={`flex w-[calc((100%-16px)/3)] shrink-0 snap-start flex-col items-center gap-2 rounded-2xl border px-1 py-3 transition ${on ? "border-[#155eef] bg-[#eff4ff]" : "border-[#eaecf0] bg-white hover:border-[#b2ccff]"}`}
               >
                 <span className="flex size-12 items-center justify-center rounded-full bg-[#eff4ff]">
                   <Icon src={s.icon} size={24} />
