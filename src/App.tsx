@@ -1032,7 +1032,9 @@ function ConfirmScreen({ b, onLive, onHome }: { b: Booking; onLive: () => void; 
 function LiveScreen({ b, nowServing, onCancel }: { b: Booking; nowServing: number; onCancel: () => void }) {
   const ahead = Math.max(0, b.serial - nowServing);
   const wait = ahead * 12;
-  const steps = ahead <= 3 ? Array.from({ length: ahead + 1 }, (_, i) => nowServing + i) : [nowServing, nowServing + 1, nowServing + 2, b.serial];
+  // Always 4 steps ending at the user's serial, as in the design.
+  const first = Math.max(1, ahead >= 3 ? nowServing : b.serial - 3);
+  const steps = ahead > 3 ? [nowServing, nowServing + 1, nowServing + 2, b.serial] : Array.from({ length: b.serial - first + 1 }, (_, i) => first + i);
   const eta = timeLabel(b.doctor.start + (b.serial - 1) * 12);
   return (
     <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
@@ -1052,12 +1054,13 @@ function LiveScreen({ b, nowServing, onCancel }: { b: Booking; nowServing: numbe
           {steps.map((s, i) => {
             const isNow = s === nowServing;
             const isYou = s === b.serial;
+            const done = s < nowServing;
             return (
               <div key={s} className={`flex items-center ${i > 0 ? "flex-1" : ""}`}>
-                {i > 0 && <div className={`h-[3px] flex-1 ${i === 1 ? "bg-[#155eef]" : "bg-[#d0d5dd]"}`} />}
+                {i > 0 && <div className={`h-[3px] flex-1 ${s <= nowServing + 1 && steps[i - 1] <= nowServing ? "bg-[#155eef]" : "bg-[#d0d5dd]"}`} />}
                 <div
                   className={`flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold ${
-                    isYou ? "border-[#155eef] bg-[#155eef] text-white" : isNow ? "border-[#155eef] bg-[#eff4ff] text-[#155eef]" : "border-[#d0d5dd] bg-white text-[#667085]"
+                    isYou ? "border-[#155eef] bg-[#155eef] text-white" : isNow || done ? "border-[#155eef] bg-[#eff4ff] text-[#155eef]" : "border-[#d0d5dd] bg-white text-[#667085]"
                   }`}
                 >
                   {bn(s)}
@@ -1067,7 +1070,7 @@ function LiveScreen({ b, nowServing, onCancel }: { b: Booking; nowServing: numbe
           })}
         </div>
         <div className="flex justify-between text-sm leading-[1.5]">
-          <span className="text-[#667085]">{t("এখন চলছে")}</span>
+          <span className="text-[#667085]">{steps[0] === nowServing ? t("এখন চলছে") : ""}</span>
           <span className="text-[#155eef]">{t("আপনি")}</span>
         </div>
       </section>
@@ -1184,7 +1187,14 @@ export default function App() {
       return null;
     }
   });
-  const [nowServing, setNowServing] = useState(11);
+  const [nowServing, setNowServing] = useState(() => {
+    try {
+      const b = JSON.parse(localStorage.getItem("booking") ?? "null");
+      return b ? Math.max(1, b.serial - 3) : 11;
+    } catch {
+      return 11;
+    }
+  });
   const [cancelOpen, setCancelOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -1197,7 +1207,7 @@ export default function App() {
 
   // simulate the live queue advancing
   useEffect(() => {
-    const t = setInterval(() => setNowServing((n) => (booking && n < booking.serial ? n + 1 : n)), 30000);
+    const t = setInterval(() => setNowServing((n) => (booking && n < booking.serial ? n + 1 : n)), 180000);
     return () => clearInterval(t);
   }, [booking]);
 
