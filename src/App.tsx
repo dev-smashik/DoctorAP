@@ -33,8 +33,142 @@ const ic = {
   alert: A("160fb80958b61f28.svg"),
 };
 
+const EN: Record<string, string> = {
+  "অন্য কারো জন্য": "For someone else",
+  "অভিজ্ঞতা": "Experience",
+  "আনুমানিক অপেক্ষা": "Estimated wait",
+  "আনুমানিক সময়": "Estimated time",
+  "আপনার বাছাই": "Your pick",
+  "আপনার মোবাইল নম্বর (বুকিংকারী)": "Your mobile number (booker)",
+  "আপনার সিরিয়াল": "Your serial",
+  "আপনার সিরিয়াল নম্বর": "Your serial number",
+  "আপনি": "You",
+  "আমাকেও রিমাইন্ডার পাঠান": "Send me reminders too",
+  "আমি নিজেই চেম্বারে যাব": "I will visit the chamber myself",
+  "আসসালামু আলাইকুম": "Assalamu Alaikum",
+  "এখন আপনার পালা! চেম্বারে প্রবেশ করুন": "It's your turn! Please enter the chamber",
+  "এখন চলছে": "Now serving",
+  "এলাকা: বগুড়া": "Area: Bogura",
+  "এসএমএসে বুকিং নম্বর পাঠানো হয়েছে। স্ক্রিনশট নিয়ে রাখতে পারেন।": "Your booking number has been sent by SMS. You can take a screenshot too.",
+  "এসএমএসে “আসছি” জানাবেন": "Reply “Coming” by SMS",
+  "কম দেখুন": "Show less",
+  "কাছের ডাক্তার": "Nearby doctors",
+  "কার জন্য সিরিয়াল নিচ্ছেন?": "Who is this serial for?",
+  "কোন ডাক্তার দেখাতে চান?": "Which doctor do you want to see?",
+  "কোন দিন যাবেন?": "Which day will you go?",
+  "কোনো ডাক্তার পাওয়া যায়নি। অন্য নাম লিখে দেখুন।": "No doctors found. Try another name.",
+  "কোনো সক্রিয় সিরিয়াল নেই": "No active serial",
+  "খালি": "Available",
+  "চেম্বার": "Chamber",
+  "চেম্বারে ফোন করুন": "Call the chamber",
+  "ডাক্তার খুঁজুন": "Find a doctor",
+  "ডাক্তার বা রোগের নাম লিখুন": "Search doctor or condition",
+  "ডাক্তার বেছে নিয়ে সিরিয়াল নিন, তারপর এখানে লাইভ অবস্থা দেখতে পাবেন।": "Pick a doctor and book a serial, then track it live here.",
+  "ডাক্তার সময়মতো চলছেন": "Doctor is running on time",
+  "দিন": "Day",
+  "দিন ও সিরিয়াল": "Day & serial",
+  "না, সিরিয়াল রাখুন": "No, keep my serial",
+  "নিজের জন্য": "For myself",
+  "পরের ধাপ": "Next step",
+  "পিছনে যান": "Go back",
+  "পুরো নাম লিখুন": "Enter full name",
+  "বগুড়া": "Bogura",
+  "বাবা-মা বা পরিবারের সদস্যের জন্য": "For parents or family members",
+  "বুক হয়ে গেছে": "Booked",
+  "বুকিং নিশ্চিতকরণ এই নম্বরে আসবে": "Booking confirmation will be sent here",
+  "ভিজিট ফি": "Visit fee",
+  "ভিজিটিং সময়": "Visiting hours",
+  "মিনিট": "min",
+  "মুছুন": "Clear",
+  "যেমন: মোছাঃ রহিমা বেগম": "e.g. Mst. Rahima Begum",
+  "রাস্তা দেখুন (ম্যাপ)": "Get directions (map)",
+  "রোগীর তথ্য": "Patient info",
+  "রোগীর নাম": "Patient name",
+  "লাইভ সিরিয়াল দেখুন": "View live serial",
+  "শনিবার, ১৯ ডিসেম্বর": "Saturday, 19 December",
+  "সব দেখুন": "See all",
+  "সময় দেখে যাবেন": "Go at your time",
+  "সিরিয়াল": "Serial",
+  "সিরিয়াল নম্বরের সাথে আপনার আনুমানিক সময় দেওয়া হবে ঘণ্টার পর ঘণ্টা বসে থাকতে হবে না।": "You get an estimated time with your serial number — no more waiting for hours.",
+  "সিরিয়াল নিন": "Book serial",
+  "সিরিয়াল নিশ্চিত করুন": "Confirm serial",
+  "সিরিয়াল নিশ্চিত হয়েছে!": "Serial confirmed!",
+  "সিরিয়াল বাছাই করুন": "Select a serial",
+  "সিরিয়াল বাতিল করবেন?": "Cancel this serial?",
+  "সিরিয়াল বাতিল করা হয়েছে": "Serial cancelled",
+  "সিরিয়াল বাতিল করুন": "Cancel serial",
+  "সিরিয়াল বেছে নিন": "Choose a serial",
+  "সিরিয়ালের আগে একটি এসএমএস যাবে। উত্তর না এলে সিরিয়াল অন্যকে দেওয়া হতে পারে।": "You'll get an SMS before your turn. If there's no reply, the serial may go to someone else.",
+  "সিরিয়ালের আগে এসএমএস পাবেন": "You'll get an SMS before your turn",
+  "হেল্পলাইনে ফোন করুন (১৬২৬৩)": "Call helpline (16263)",
+  "হোমে ফিরে যান": "Back to home",
+  "হ্যাঁ, বাতিল করুন": "Yes, cancel",
+  "০১XXX-XXXXXX": "01XXX-XXXXXX",
+  "“আসছি” বা “আসছি না” জানালে আপনার সিরিয়াল সুরক্ষিত থাকবে।": "Reply “Coming” or “Not coming” to keep your serial safe.",
+  "ডা. মোঃ রফিকুল ইসলাম": "Dr. Md. Rafiqul Islam",
+  "মেডিসিন ও ডায়াবেটিস বিশেষজ্ঞ": "Medicine & Diabetes Specialist",
+  "এমবিবিএস, এফসিপিএস (মেডিসিন)": "MBBS, FCPS (Medicine)",
+  "রহমান ক্লিনিক, সাতমাথা মোড়, বগুড়া": "Rahman Clinic, Satmatha Mor, Bogura",
+  "রহমান ক্লিনিক, সাতমাথা, বগুড়া": "Rahman Clinic, Satmatha, Bogura",
+  "শনি–বৃহঃ · বিকাল ৪টা – রাত ৯টা": "Sat–Thu · 4 PM – 9 PM",
+  "শনি–বৃহঃ, বিকাল ৪টা – রাত ৯টা (শুক্রবার বন্ধ)": "Sat–Thu, 4 PM – 9 PM (closed Friday)",
+  "২০ বছরের বেশি": "20+ years",
+  "মেডিসিন": "Medicine",
+  "হৃদরোগ": "Cardiology",
+  "ডায়াবেটিস": "Diabetes",
+  "ডা. নুসরাত জাহান": "Dr. Nusrat Jahan",
+  "গাইনি ও প্রসূতি বিশেষজ্ঞ": "Gynae & Obstetrics Specialist",
+  "এমবিবিএস, এমএস (গাইনি)": "MBBS, MS (Gynae)",
+  "নবজীবন ক্লিনিক, ঠনঠনিয়া, বগুড়া": "Nobojibon Clinic, Thanthania, Bogura",
+  "রবি–বৃহঃ · সন্ধ্যা ৬টা – রাত ৯টা": "Sun–Thu · 6 PM – 9 PM",
+  "রবি–বৃহঃ, সন্ধ্যা ৬টা – রাত ৯টা (শুক্র ও শনি বন্ধ)": "Sun–Thu, 6 PM – 9 PM (closed Fri & Sat)",
+  "১২ বছরের বেশি": "12+ years",
+  "স্ত্রী রোগ": "Gynaecology",
+  "শিশু রোগ": "Paediatrics",
+  "শনি": "Sat",
+  "রবি": "Sun",
+  "সোম": "Mon",
+  "মঙ্গল": "Tue",
+  "বুধ": "Wed",
+  "শনিবার": "Saturday",
+  "রবিবার": "Sunday",
+  "সোমবার": "Monday",
+  "মঙ্গলবার": "Tuesday",
+  "বুধবার": "Wednesday",
+  "হোম": "Home",
+  "আমার সিরিয়াল": "My serial",
+  "সাহায্য": "Help",
+  "খালি সিরিয়াল": "Free serials",
+  "প্রতি রোগী গড়ে": "Avg. per patient",
+  "মোবাইল নম্বর": "Mobile number",
+  "রোগীর মোবাইল নম্বর": "Patient's mobile number",
+  "এই নম্বরে বুকিং ও রিমাইন্ডার এসএমএস যাবে": "Booking and reminder SMS will go to this number",
+  "এই নম্বরে রিমাইন্ডার এসএমএস যাবে": "Reminder SMS will go to this number",
+  "দয়া করে রোগীর নাম লিখুন": "Please enter the patient's name",
+  "সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন": "Enter a valid 11-digit mobile number",
+  "ডাক্তার": "Doctor",
+  "তারিখ": "Date",
+  "রোগী": "Patient",
+  "বুকিং নং": "Booking no.",
+  "কিভাবে সিরিয়াল নেব?": "How do I book a serial?",
+  "হোম থেকে ডাক্তার বেছে নিন, দিন ও খালি সিরিয়াল নির্বাচন করুন, রোগীর তথ্য দিয়ে নিশ্চিত করুন।": "Pick a doctor from Home, choose a day and free serial, then enter patient info and confirm.",
+  "ভিজিট ফি কখন দেব?": "When do I pay the visit fee?",
+  "ভিজিট ফি চেম্বারে গিয়ে সরাসরি দিতে হবে।": "Pay the visit fee directly at the chamber.",
+  "সিরিয়াল বাতিল করা যাবে?": "Can I cancel a serial?",
+  "হ্যাঁ, “আমার সিরিয়াল” থেকে যে কোনো সময় বাতিল করতে পারবেন।": "Yes, you can cancel anytime from “My serial”.",
+  "আনুমানিক সময় কিভাবে হিসাব হয়?": "How is the estimated time calculated?",
+  "প্রতি রোগীর গড় সময় ১২ মিনিট ধরে আপনার সময় হিসাব করা হয়।": "It assumes an average of 12 minutes per patient.",
+  "ডাক্তারের তথ্য": "Doctor info",
+  "বুকিং নিশ্চিত": "Booking confirmed",
+  "লাইভ সিরিয়াল": "Live serial",
+};
+
+let L: "bn" | "en" = "bn";
+const tr = (b: string, e: string) => (L === "en" ? e : b);
+const t = (s: string) => (L === "en" ? (EN[s] ?? s) : s);
+
 const bnDigits = "০১২৩৪৫৬৭৮৯";
-const bn = (v: number | string) => String(v).replace(/\d/g, (d) => bnDigits[+d]);
+const bn = (v: number | string) => (L === "en" ? String(v) : String(v).replace(/\d/g, (d) => bnDigits[+d]));
 const toLatin = (s: string) => s.replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d)));
 
 function timeLabel(mins: number) {
@@ -42,6 +176,7 @@ function timeLabel(mins: number) {
   const m = mins % 60;
   const period = h < 12 ? "সকাল" : h < 18 ? "বিকাল" : h < 20 ? "সন্ধ্যা" : "রাত";
   const h12 = h % 12 === 0 ? 12 : h % 12;
+  if (L === "en") return `${h12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
   return `${period} ${bn(h12)}:${bn(String(m).padStart(2, "0"))}`;
 }
 
@@ -150,7 +285,7 @@ function Header({ title, onBack, lang, onLang }: { title: string; onBack: () => 
     <header className="sticky top-0 z-10 flex w-full items-center gap-2 bg-[#f8fafc]/95 px-4 py-1 backdrop-blur">
       <button
         type="button"
-        aria-label="পিছনে যান"
+        aria-label={t("পিছনে যান")}
         onClick={onBack}
         className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#d0d5dd] bg-white transition hover:bg-[#f5f8ff]"
       >
@@ -197,9 +332,9 @@ function Banner({ title, body, tone = "info" }: { title: string; body: string; t
 
 function Stepper({ step, label }: { step: number; label: string }) {
   return (
-    <div className="flex w-full flex-col gap-2" aria-label={`ধাপ ${bn(step)} এর ৩`}>
+    <div className="flex w-full flex-col gap-2" aria-label={tr(`ধাপ ${bn(step)} এর ৩`, `Step ${step} of 3`)}>
       <p className="text-sm font-semibold leading-[1.5] text-[#667085]">
-        ধাপ {bn(step)} / ৩ · {label}
+        {tr("ধাপ", "Step")} {bn(step)} / {bn(3)} · {label}
       </p>
       <div className="flex w-full gap-1.5">
         {[1, 2, 3].map((n) => (
@@ -233,7 +368,7 @@ function BottomNav({ active, onNav, hasBooking }: { active: "home" | "live" | "h
             className="relative flex h-16 flex-1 flex-col items-center justify-center gap-0.5"
           >
             <Icon src={isOn ? it.on : it.off} size={24} />
-            <span className={`text-sm font-semibold leading-[1.5] ${isOn ? "text-[#155eef]" : "text-[#667085]"}`}>{it.label}</span>
+            <span className={`text-sm font-semibold leading-[1.5] ${isOn ? "text-[#155eef]" : "text-[#667085]"}`}>{t(it.label)}</span>
             {it.key === "live" && hasBooking && !isOn && <span className="absolute right-[30%] top-2 size-2 rounded-full bg-[#d92d20]" />}
           </button>
         );
@@ -257,23 +392,23 @@ function DoctorCard({ doc, onOpen, onBook }: { doc: Doctor; onOpen: () => void; 
     <article className="flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4 drop-shadow-[0px_4px_6px_#10182814]">
       <button type="button" onClick={onOpen} className="flex w-full flex-col gap-4 rounded-xl text-left">
         <div className="flex w-full items-center gap-3">
-          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-2xl font-bold text-[#155eef]">{doc.initial}</div>
+          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-2xl font-bold text-[#155eef]">{tr(doc.initial, doc.id === "rafiq" ? "R" : "N")}</div>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[1.5]">
-            <p className="text-lg font-semibold text-[#101828]">{doc.name}</p>
-            <p className="text-base text-[#667085]">{doc.specialty}</p>
+            <p className="text-lg font-semibold text-[#101828]">{t(doc.name)}</p>
+            <p className="text-base text-[#667085]">{t(doc.specialty)}</p>
           </div>
         </div>
         <div className="flex w-full flex-col gap-2 text-sm leading-[1.5] text-[#667085]">
           <div className="flex items-center gap-2">
             <Icon src={ic.pinSm} size={20} />
-            <p className="flex-1">{doc.chamberShort}</p>
+            <p className="flex-1">{t(doc.chamberShort)}</p>
           </div>
           <div className="flex items-center gap-2">
             <Icon src={ic.clockSm} size={20} />
-            <p className="flex-1">{doc.schedule}</p>
+            <p className="flex-1">{t(doc.schedule)}</p>
           </div>
           <div className="flex items-center gap-2">
-            <p>ভিজিট ফি</p>
+            <p>{t("ভিজিট ফি")}</p>
             <p className="text-lg font-semibold text-[#101828]">{fmtFee(doc.fee)}</p>
           </div>
         </div>
@@ -281,10 +416,10 @@ function DoctorCard({ doc, onOpen, onBook }: { doc: Doctor; onOpen: () => void; 
       <div className={`flex w-full items-center gap-2 rounded-xl px-3 py-2 ${many ? "bg-[#ecfdf3]" : "bg-[#fffaeb]"}`}>
         <Icon src={many ? ic.dotGreen : ic.dotAmber} size={10} />
         <p className={`flex-1 text-sm font-semibold leading-[1.5] ${many ? "text-[#067647]" : "text-[#b54708]"}`}>
-          {many ? `আজ ${bn(doc.left)}টি সিরিয়াল বাকি` : `আজ মাত্র ${bn(doc.left)}টি সিরিয়াল বাকি`}
+          {many ? tr(`আজ ${bn(doc.left)}টি সিরিয়াল বাকি`, `${doc.left} serials left today`) : tr(`আজ মাত্র ${bn(doc.left)}টি সিরিয়াল বাকি`, `Only ${doc.left} serials left today`)}
         </p>
       </div>
-      <Btn onClick={onBook}>সিরিয়াল নিন</Btn>
+      <Btn onClick={onBook}>{t("সিরিয়াল নিন")}</Btn>
     </article>
   );
 }
@@ -296,8 +431,8 @@ function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLan
   const list = useMemo(
     () =>
       DOCTORS.filter((d) => {
-        const text = `${d.name} ${d.specialty} ${d.tags.join(" ")}`;
-        return (!q || text.includes(q.trim())) && (!spec || d.tags.includes(spec));
+        const text = [d.name, d.specialty, ...d.tags].map((x) => `${x} ${EN[x] ?? ""}`).join(" ").toLowerCase();
+        return (!q || text.includes(q.trim().toLowerCase())) && (!spec || d.tags.includes(spec));
       }),
     [q, spec],
   );
@@ -305,30 +440,30 @@ function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLan
   return (
     <>
       <div className="flex w-full items-center justify-between px-4 py-1">
-        <button type="button" className="flex h-12 items-center gap-1.5 rounded-full border border-[#d0d5dd] bg-white px-4 transition hover:bg-[#f5f8ff]" aria-label="এলাকা: বগুড়া">
+        <button type="button" className="flex h-12 items-center gap-1.5 rounded-full border border-[#d0d5dd] bg-white px-4 transition hover:bg-[#f5f8ff]" aria-label={t("এলাকা: বগুড়া")}>
           <Icon src={ic.pinTop} size={18} />
-          <span className="text-sm font-semibold leading-[1.5] text-[#101828]">বগুড়া</span>
+          <span className="text-sm font-semibold leading-[1.5] text-[#101828]">{t("বগুড়া")}</span>
           <Icon src={ic.chevd} size={18} />
         </button>
         <LangToggle lang={lang} onToggle={onLang} />
       </div>
       <main className="flex w-full flex-1 flex-col gap-5 px-4 pb-6 pt-2">
         <div className="flex flex-col gap-1 leading-[1.5]">
-          <p className="text-base text-[#667085]">আসসালামু আলাইকুম</p>
-          <h1 className="text-2xl font-bold text-[#101828]">কোন ডাক্তার দেখাতে চান?</h1>
+          <p className="text-base text-[#667085]">{t("আসসালামু আলাইকুম")}</p>
+          <h1 className="text-2xl font-bold text-[#101828]">{t("কোন ডাক্তার দেখাতে চান?")}</h1>
         </div>
         <label className="flex h-14 w-full items-center gap-3 rounded-xl border-[1.5px] border-[#d0d5dd] bg-white px-4 focus-within:border-[#155eef]">
           <Icon src={ic.search} size={22} />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="ডাক্তার বা রোগের নাম লিখুন"
-            aria-label="ডাক্তার খুঁজুন"
+            placeholder={t("ডাক্তার বা রোগের নাম লিখুন")}
+            aria-label={t("ডাক্তার খুঁজুন")}
             className="min-w-0 flex-1 bg-transparent text-lg leading-[1.5] text-[#101828] outline-none placeholder:text-[#667085]"
           />
           {q && (
             <button type="button" onClick={() => setQ("")} className="text-sm font-semibold text-[#155eef]">
-              মুছুন
+              {t("মুছুন")}
             </button>
           )}
         </label>
@@ -346,15 +481,15 @@ function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLan
                 <span className="flex size-12 items-center justify-center rounded-full bg-[#eff4ff]">
                   <Icon src={s.icon} size={24} />
                 </span>
-                <span className="text-center text-sm font-semibold leading-[1.5] text-[#101828]">{s.label}</span>
+                <span className="text-center text-sm font-semibold leading-[1.5] text-[#101828]">{t(s.label)}</span>
               </button>
             );
           })}
         </div>
         <div className="flex h-12 items-center justify-between font-semibold leading-[1.5]">
-          <h2 className="text-xl text-[#101828]">{spec ? `${spec} ডাক্তার` : "কাছের ডাক্তার"}</h2>
+          <h2 className="text-xl text-[#101828]">{spec ? tr(`${spec} ডাক্তার`, `${t(spec)} doctors`) : t("কাছের ডাক্তার")}</h2>
           <button type="button" onClick={() => setShowAll((v) => !v)} className="rounded-lg px-1 text-sm text-[#155eef]">
-            {showAll ? "কম দেখুন" : "সব দেখুন"}
+            {showAll ? t("কম দেখুন") : t("সব দেখুন")}
           </button>
         </div>
         <div className="grid w-full gap-5 md:grid-cols-2">
@@ -363,7 +498,7 @@ function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLan
           ))}
         </div>
         {list.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-[#d0d5dd] bg-white p-6 text-center text-base text-[#667085]">কোনো ডাক্তার পাওয়া যায়নি। অন্য নাম লিখে দেখুন।</div>
+          <div className="rounded-2xl border border-dashed border-[#d0d5dd] bg-white p-6 text-center text-base text-[#667085]">{t("কোনো ডাক্তার পাওয়া যায়নি। অন্য নাম লিখে দেখুন।")}</div>
         )}
       </main>
     </>
@@ -388,37 +523,37 @@ function DetailsScreen({ doc, nowServing }: { doc: Doctor; nowServing: number })
   return (
     <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
       <section className="flex w-full items-center gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
-        <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-[32px] font-bold text-[#155eef]">{doc.initial}</div>
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-[32px] font-bold text-[#155eef]">{tr(doc.initial, doc.id === "rafiq" ? "R" : "N")}</div>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[1.5]">
-          <p className="text-xl font-semibold text-[#101828]">{doc.name}</p>
-          <p className="text-base text-[#667085]">{doc.specialty}</p>
-          <p className="text-sm text-[#667085]">{doc.degree}</p>
+          <p className="text-xl font-semibold text-[#101828]">{t(doc.name)}</p>
+          <p className="text-base text-[#667085]">{t(doc.specialty)}</p>
+          <p className="text-sm text-[#667085]">{t(doc.degree)}</p>
         </div>
       </section>
       <section className="flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
-        <Fact icon={ic.pin} label="চেম্বার" value={doc.chamber} />
-        <Fact icon={ic.clock} label="ভিজিটিং সময়" value={doc.scheduleLong} />
-        <Fact icon={ic.user} label="অভিজ্ঞতা" value={doc.experience} />
-        <Fact icon={ic.card} label="ভিজিট ফি" value={fmtFee(doc.fee)} />
+        <Fact icon={ic.pin} label={t("চেম্বার")} value={t(doc.chamber)} />
+        <Fact icon={ic.clock} label={t("ভিজিটিং সময়")} value={t(doc.scheduleLong)} />
+        <Fact icon={ic.user} label={t("অভিজ্ঞতা")} value={t(doc.experience)} />
+        <Fact icon={ic.card} label={t("ভিজিট ফি")} value={fmtFee(doc.fee)} />
       </section>
       <section className="flex w-full flex-col gap-3 rounded-2xl border border-[#eaecf0] bg-white p-4 leading-[1.5]">
-        <p className="text-lg font-semibold text-[#101828]">শনিবার, ১৯ ডিসেম্বর</p>
+        <p className="text-lg font-semibold text-[#101828]">{t("শনিবার, ১৯ ডিসেম্বর")}</p>
         <div className="flex w-full gap-2 text-center">
           {[
-            [`${bn(doc.left)}টি`, "খালি সিরিয়াল"],
+            [tr(`${bn(doc.left)}টি`, String(doc.left)), "খালি সিরিয়াল"],
             [bn(nowServing), "এখন চলছে"],
-            ["১২ মি.", "প্রতি রোগী গড়ে"],
+            [tr("১২ মি.", "12 min"), "প্রতি রোগী গড়ে"],
           ].map(([v, l]) => (
             <div key={l} className="flex flex-1 flex-col gap-0.5 rounded-xl bg-[#eff4ff] px-1 py-3">
               <p className="text-xl font-semibold text-[#155eef]">{v}</p>
-              <p className="text-sm text-[#667085]">{l}</p>
+              <p className="text-sm text-[#667085]">{t(l)}</p>
             </div>
           ))}
         </div>
       </section>
-      <Banner title="সময় দেখে যাবেন" body="সিরিয়াল নম্বরের সাথে আপনার আনুমানিক সময় দেওয়া হবে ঘণ্টার পর ঘণ্টা বসে থাকতে হবে না।" />
+      <Banner title={t("সময় দেখে যাবেন")} body={t("সিরিয়াল নম্বরের সাথে আপনার আনুমানিক সময় দেওয়া হবে ঘণ্টার পর ঘণ্টা বসে থাকতে হবে না।")} />
       <a href={`tel:${doc.phone}`} className="flex h-14 w-full items-center justify-center rounded-xl border-[1.5px] border-[#b2ccff] bg-[#eff4ff] text-base font-semibold text-[#155eef] hover:bg-[#e0eaff]">
-        চেম্বারে ফোন করুন
+        {t("চেম্বারে ফোন করুন")}
       </a>
     </main>
   );
@@ -428,9 +563,9 @@ function SerialScreen({ doc, day, setDay, serial, setSerial }: { doc: Doctor; da
   const booked = bookedFor(doc, day);
   return (
     <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
-      <Stepper step={1} label="দিন ও সিরিয়াল" />
-      <h2 className="text-xl font-semibold leading-[1.5]">কোন দিন যাবেন?</h2>
-      <div className="flex w-full gap-2 text-center font-semibold leading-[1.5]" role="radiogroup" aria-label="দিন">
+      <Stepper step={1} label={t("দিন ও সিরিয়াল")} />
+      <h2 className="text-xl font-semibold leading-[1.5]">{t("কোন দিন যাবেন?")}</h2>
+      <div className="flex w-full gap-2 text-center font-semibold leading-[1.5]" role="radiogroup" aria-label={t("দিন")}>
         {DAYS.map((d, i) => {
           const on = i === day;
           return (
@@ -445,23 +580,23 @@ function SerialScreen({ doc, day, setDay, serial, setSerial }: { doc: Doctor; da
               }}
               className={`flex h-[72px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl border-[1.5px] px-0.5 transition ${on ? "border-[#155eef] bg-[#155eef] text-white" : "border-[#d0d5dd] bg-white hover:border-[#155eef]"}`}
             >
-              <span className={`text-sm ${on ? "" : "text-[#667085]"}`}>{d.short}</span>
+              <span className={`text-sm ${on ? "" : "text-[#667085]"}`}>{t(d.short)}</span>
               <span className={`text-xl ${on ? "" : "text-[#101828]"}`}>{bn(d.d)}</span>
             </button>
           );
         })}
       </div>
-      <h2 className="text-xl font-semibold leading-[1.5]">সিরিয়াল বেছে নিন</h2>
+      <h2 className="text-xl font-semibold leading-[1.5]">{t("সিরিয়াল বেছে নিন")}</h2>
       <div className="flex flex-wrap items-center gap-3 text-sm leading-[1.5] text-[#667085]">
-        <span className="flex items-center gap-1.5"><span className="size-4 rounded border-[1.5px] border-[#d0d5dd] bg-white" />খালি</span>
-        <span className="flex items-center gap-1.5"><span className="size-4 rounded border-[1.5px] border-[#155eef] bg-[#155eef]" />আপনার বাছাই</span>
-        <span className="flex items-center gap-1.5"><span className="size-4 rounded border-[1.5px] border-[#eaecf0] bg-[#f2f4f7]" />বুক হয়ে গেছে</span>
+        <span className="flex items-center gap-1.5"><span className="size-4 rounded border-[1.5px] border-[#d0d5dd] bg-white" />{t("খালি")}</span>
+        <span className="flex items-center gap-1.5"><span className="size-4 rounded border-[1.5px] border-[#155eef] bg-[#155eef]" />{t("আপনার বাছাই")}</span>
+        <span className="flex items-center gap-1.5"><span className="size-4 rounded border-[1.5px] border-[#eaecf0] bg-[#f2f4f7]" />{t("বুক হয়ে গেছে")}</span>
       </div>
-      <div className="grid w-full grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4" role="radiogroup" aria-label="সিরিয়াল">
+      <div className="grid w-full grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-4" role="radiogroup" aria-label={t("সিরিয়াল")}>
         {SERIALS.map((s) => {
           const isBooked = booked.includes(s);
           const on = serial === s;
-          const t = timeLabel(doc.start + (s - 1) * 12);
+          const tm = timeLabel(doc.start + (s - 1) * 12);
           return (
             <button
               key={s}
@@ -469,7 +604,7 @@ function SerialScreen({ doc, day, setDay, serial, setSerial }: { doc: Doctor; da
               role="radio"
               aria-checked={on}
               disabled={isBooked}
-              aria-label={`সিরিয়াল ${bn(s)}, ${t}${isBooked ? ", বুক হয়ে গেছে" : ""}`}
+              aria-label={`${t("সিরিয়াল")} ${bn(s)}, ${tm}${isBooked ? `, ${t("বুক হয়ে গেছে")}` : ""}`}
               onClick={() => setSerial(s)}
               className={`flex h-[72px] flex-col items-center justify-center gap-0.5 rounded-xl leading-[1.5] transition ${
                 isBooked
@@ -480,7 +615,7 @@ function SerialScreen({ doc, day, setDay, serial, setSerial }: { doc: Doctor; da
               }`}
             >
               <span className={`text-xl font-semibold ${!isBooked && !on ? "text-[#101828]" : ""}`}>{bn(s)}</span>
-              <span className={`text-sm ${!isBooked && !on ? "text-[#667085]" : ""}`}>{t}</span>
+              <span className={`text-sm ${!isBooked && !on ? "text-[#667085]" : ""}`}>{tm}</span>
             </button>
           );
         })}
@@ -530,7 +665,7 @@ function Field({ id, label, value, onChange, placeholder, helper, error, type = 
         {error ? (
           <>
             <Icon src={ic.alertSm} size={16} />
-            <span className="text-[#d92d20]">{error}</span>
+            <span className="text-[#d92d20]">{t(error)}</span>
           </>
         ) : (
           <span className="text-[#667085]">{helper}</span>
@@ -548,28 +683,28 @@ function PatientScreen({ form, setForm, showErrors }: { form: PatientForm; setFo
   const err = showErrors ? patientErrors(form) : {};
   return (
     <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
-      <Stepper step={2} label="রোগীর তথ্য" />
-      <h2 className="text-xl font-semibold leading-[1.5]">কার জন্য সিরিয়াল নিচ্ছেন?</h2>
+      <Stepper step={2} label={t("রোগীর তথ্য")} />
+      <h2 className="text-xl font-semibold leading-[1.5]">{t("কার জন্য সিরিয়াল নিচ্ছেন?")}</h2>
       <div role="radiogroup" className="flex flex-col gap-4">
-        <ChoiceCard selected={form.forSelf} title="নিজের জন্য" sub="আমি নিজেই চেম্বারে যাব" onClick={() => set({ forSelf: true })} />
-        <ChoiceCard selected={!form.forSelf} title="অন্য কারো জন্য" sub="বাবা-মা বা পরিবারের সদস্যের জন্য" onClick={() => set({ forSelf: false })} />
+        <ChoiceCard selected={form.forSelf} title={t("নিজের জন্য")} sub={t("আমি নিজেই চেম্বারে যাব")} onClick={() => set({ forSelf: true })} />
+        <ChoiceCard selected={!form.forSelf} title={t("অন্য কারো জন্য")} sub={t("বাবা-মা বা পরিবারের সদস্যের জন্য")} onClick={() => set({ forSelf: false })} />
       </div>
-      <Field id="name" label="রোগীর নাম" value={form.name} onChange={(v) => set({ name: v })} placeholder="পুরো নাম লিখুন" helper="যেমন: মোছাঃ রহিমা বেগম" error={err.name} />
+      <Field id="name" label={t("রোগীর নাম")} value={form.name} onChange={(v) => set({ name: v })} placeholder={t("পুরো নাম লিখুন")} helper={t("যেমন: মোছাঃ রহিমা বেগম")} error={err.name} />
       <Field
         id="phone"
         type="tel"
-        label={form.forSelf ? "মোবাইল নম্বর" : "রোগীর মোবাইল নম্বর"}
+        label={t(form.forSelf ? "মোবাইল নম্বর" : "রোগীর মোবাইল নম্বর")}
         value={form.phone}
         onChange={(v) => set({ phone: v })}
-        placeholder="০১XXX-XXXXXX"
-        helper={form.forSelf ? "এই নম্বরে বুকিং ও রিমাইন্ডার এসএমএস যাবে" : "এই নম্বরে রিমাইন্ডার এসএমএস যাবে"}
+        placeholder={t("০১XXX-XXXXXX")}
+        helper={t(form.forSelf ? "এই নম্বরে বুকিং ও রিমাইন্ডার এসএমএস যাবে" : "এই নম্বরে রিমাইন্ডার এসএমএস যাবে")}
         error={err.phone}
       />
       {!form.forSelf && (
         <>
-          <Field id="booker" type="tel" label="আপনার মোবাইল নম্বর (বুকিংকারী)" value={form.booker} onChange={(v) => set({ booker: v })} placeholder="০১XXX-XXXXXX" helper="বুকিং নিশ্চিতকরণ এই নম্বরে আসবে" error={err.booker} />
+          <Field id="booker" type="tel" label={t("আপনার মোবাইল নম্বর (বুকিংকারী)")} value={form.booker} onChange={(v) => set({ booker: v })} placeholder={t("০১XXX-XXXXXX")} helper={t("বুকিং নিশ্চিতকরণ এই নম্বরে আসবে")} error={err.booker} />
           <div className="flex h-16 w-full items-center gap-3 rounded-xl border border-[#eaecf0] bg-white px-4">
-            <label htmlFor="remind" className="flex-1 text-base leading-[1.5] text-[#101828]">আমাকেও রিমাইন্ডার পাঠান</label>
+            <label htmlFor="remind" className="flex-1 text-base leading-[1.5] text-[#101828]">{t("আমাকেও রিমাইন্ডার পাঠান")}</label>
             <button
               id="remind"
               type="button"
@@ -583,7 +718,7 @@ function PatientScreen({ form, setForm, showErrors }: { form: PatientForm; setFo
           </div>
         </>
       )}
-      <Banner title="এসএমএসে “আসছি” জানাবেন" body="সিরিয়ালের আগে একটি এসএমএস যাবে। উত্তর না এলে সিরিয়াল অন্যকে দেওয়া হতে পারে।" />
+      <Banner title={t("এসএমএসে “আসছি” জানাবেন")} body={t("সিরিয়ালের আগে একটি এসএমএস যাবে। উত্তর না এলে সিরিয়াল অন্যকে দেওয়া হতে পারে।")} />
     </main>
   );
 }
@@ -597,9 +732,9 @@ function patientErrors(f: PatientForm) {
 
 function ConfirmScreen({ b, onLive, onHome }: { b: Booking; onLive: () => void; onHome: () => void }) {
   const rows = [
-    ["ডাক্তার", b.doctor.name],
-    ["চেম্বার", b.doctor.chamberShort],
-    ["তারিখ", `${DAYS[b.day].long}, ${bn(DAYS[b.day].d)} ডিসেম্বর ২০২৬`],
+    ["ডাক্তার", t(b.doctor.name)],
+    ["চেম্বার", t(b.doctor.chamberShort)],
+    ["তারিখ", tr(`${DAYS[b.day].long}, ${bn(DAYS[b.day].d)} ডিসেম্বর ২০২৬`, `${t(DAYS[b.day].long)}, ${DAYS[b.day].d} December 2026`)],
     ["রোগী", b.patient],
     ["বুকিং নং", b.ref],
   ];
@@ -609,38 +744,38 @@ function ConfirmScreen({ b, onLive, onHome }: { b: Booking; onLive: () => void; 
         <span className="flex size-16 items-center justify-center rounded-full bg-[#ecfdf3]">
           <Icon src={ic.checkc} size={32} />
         </span>
-        <h2 className="text-2xl font-bold text-[#101828]">সিরিয়াল নিশ্চিত হয়েছে!</h2>
-        <p className="text-base text-[#667085]">এসএমএসে বুকিং নম্বর পাঠানো হয়েছে। স্ক্রিনশট নিয়ে রাখতে পারেন।</p>
+        <h2 className="text-2xl font-bold text-[#101828]">{t("সিরিয়াল নিশ্চিত হয়েছে!")}</h2>
+        <p className="text-base text-[#667085]">{t("এসএমএসে বুকিং নম্বর পাঠানো হয়েছে। স্ক্রিনশট নিয়ে রাখতে পারেন।")}</p>
       </div>
       <section className="w-full overflow-clip rounded-[20px] border border-[#eaecf0] bg-white shadow-[0px_4px_12px_0px_#10182814]">
         <div className="flex flex-col items-center gap-1 bg-[#155eef] p-5 text-white">
-          <p className="text-base leading-[1.5]">আপনার সিরিয়াল নম্বর</p>
+          <p className="text-base leading-[1.5]">{t("আপনার সিরিয়াল নম্বর")}</p>
           <p className="text-[64px] font-bold leading-[1.5]">{bn(b.serial)}</p>
           <div className="flex items-center gap-2 rounded-full bg-[#004eeb] px-4 py-2">
             <Icon src={ic.clockW} size={18} />
-            <p className="text-sm font-semibold leading-[1.5]">আনুমানিক সময়: {timeLabel(b.doctor.start + (b.serial - 1) * 12)}</p>
+            <p className="text-sm font-semibold leading-[1.5]">{t("আনুমানিক সময়")}: {timeLabel(b.doctor.start + (b.serial - 1) * 12)}</p>
           </div>
         </div>
         <dl className="flex flex-col gap-3 p-5 leading-[1.5]">
           {rows.map(([k, v]) => (
             <div key={k} className="flex gap-3">
-              <dt className="w-[72px] shrink-0 text-sm text-[#667085]">{k}</dt>
+              <dt className="w-[72px] shrink-0 text-sm text-[#667085]">{t(k)}</dt>
               <dd className="flex-1 text-base font-semibold text-[#101828]">{v}</dd>
             </div>
           ))}
         </dl>
       </section>
-      <Banner title="সিরিয়ালের আগে এসএমএস পাবেন" body="“আসছি” বা “আসছি না” জানালে আপনার সিরিয়াল সুরক্ষিত থাকবে।" />
-      <Btn onClick={onLive}>লাইভ সিরিয়াল দেখুন</Btn>
+      <Banner title={t("সিরিয়ালের আগে এসএমএস পাবেন")} body={t("“আসছি” বা “আসছি না” জানালে আপনার সিরিয়াল সুরক্ষিত থাকবে।")} />
+      <Btn onClick={onLive}>{t("লাইভ সিরিয়াল দেখুন")}</Btn>
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.doctor.chamber)}`}
         target="_blank"
         rel="noreferrer"
         className="flex h-14 w-full items-center justify-center rounded-xl border-[1.5px] border-[#b2ccff] bg-[#eff4ff] text-base font-semibold text-[#155eef] hover:bg-[#e0eaff]"
       >
-        রাস্তা দেখুন (ম্যাপ)
+        {t("রাস্তা দেখুন (ম্যাপ)")}
       </a>
-      <Btn variant="ghost" onClick={onHome}>হোমে ফিরে যান</Btn>
+      <Btn variant="ghost" onClick={onHome}>{t("হোমে ফিরে যান")}</Btn>
     </main>
   );
 }
@@ -654,16 +789,16 @@ function LiveScreen({ b, nowServing, onCancel }: { b: Booking; nowServing: numbe
     <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
       <div className="flex w-full gap-3 text-center leading-[1.5]">
         <div className="flex flex-1 flex-col items-center rounded-[20px] bg-[#eff4ff] px-2 py-4">
-          <p className="text-sm font-semibold text-[#667085]">এখন চলছে</p>
+          <p className="text-sm font-semibold text-[#667085]">{t("এখন চলছে")}</p>
           <p className="text-[64px] font-bold text-[#155eef]" aria-live="polite">{bn(nowServing)}</p>
         </div>
         <div className="flex flex-1 flex-col items-center rounded-[20px] bg-[#155eef] px-2 py-4 text-white">
-          <p className="text-sm font-semibold">আপনার সিরিয়াল</p>
+          <p className="text-sm font-semibold">{t("আপনার সিরিয়াল")}</p>
           <p className="text-[64px] font-bold">{bn(b.serial)}</p>
         </div>
       </div>
       <section className="flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
-        <p className="text-lg font-semibold leading-[1.5]">{ahead > 0 ? `আপনার আগে ${bn(ahead)} জন রোগী` : "এখন আপনার পালা! চেম্বারে প্রবেশ করুন"}</p>
+        <p className="text-lg font-semibold leading-[1.5]">{ahead > 0 ? tr(`আপনার আগে ${bn(ahead)} জন রোগী`, `${ahead} patient${ahead > 1 ? "s" : ""} ahead of you`) : t("এখন আপনার পালা! চেম্বারে প্রবেশ করুন")}</p>
         <div className="flex w-full items-center">
           {steps.map((s, i) => {
             const isNow = s === nowServing;
@@ -683,25 +818,25 @@ function LiveScreen({ b, nowServing, onCancel }: { b: Booking; nowServing: numbe
           })}
         </div>
         <div className="flex justify-between text-sm leading-[1.5]">
-          <span className="text-[#667085]">এখন চলছে</span>
-          <span className="text-[#155eef]">আপনি</span>
+          <span className="text-[#667085]">{t("এখন চলছে")}</span>
+          <span className="text-[#155eef]">{t("আপনি")}</span>
         </div>
       </section>
       <div className="flex w-full gap-3 leading-[1.5]">
         <div className="flex flex-1 flex-col gap-0.5 rounded-2xl border border-[#eaecf0] bg-white p-4">
-          <p className="text-sm text-[#667085]">আনুমানিক অপেক্ষা</p>
-          <p className="text-xl font-semibold">{bn(wait)} মিনিট</p>
+          <p className="text-sm text-[#667085]">{t("আনুমানিক অপেক্ষা")}</p>
+          <p className="text-xl font-semibold">{bn(wait)} {t("মিনিট")}</p>
         </div>
         <div className="flex flex-1 flex-col gap-0.5 rounded-2xl border border-[#eaecf0] bg-white p-4">
-          <p className="text-sm text-[#667085]">আনুমানিক সময়</p>
+          <p className="text-sm text-[#667085]">{t("আনুমানিক সময়")}</p>
           <p className="text-xl font-semibold">{eta}</p>
         </div>
       </div>
-      <Banner tone="success" title="ডাক্তার সময়মতো চলছেন" body={`আপনি ${timeLabel(b.doctor.start + (b.serial - 1) * 12 - 16)}টার মধ্যে চেম্বারে পৌঁছান।`} />
+      <Banner tone="success" title={t("ডাক্তার সময়মতো চলছেন")} body={tr(`আপনি ${timeLabel(b.doctor.start + (b.serial - 1) * 12 - 16)}টার মধ্যে চেম্বারে পৌঁছান।`, `Please reach the chamber by ${timeLabel(b.doctor.start + (b.serial - 1) * 12 - 16)}.`)} />
       <a href={`tel:${b.doctor.phone}`} className="flex h-14 w-full items-center justify-center rounded-xl border-[1.5px] border-[#b2ccff] bg-[#eff4ff] text-base font-semibold text-[#155eef] hover:bg-[#e0eaff]">
-        চেম্বারে ফোন করুন
+        {t("চেম্বারে ফোন করুন")}
       </a>
-      <Btn variant="danger" onClick={onCancel}>সিরিয়াল বাতিল করুন</Btn>
+      <Btn variant="danger" onClick={onCancel}>{t("সিরিয়াল বাতিল করুন")}</Btn>
     </main>
   );
 }
@@ -712,9 +847,9 @@ function EmptyLive({ onHome }: { onHome: () => void }) {
       <span className="flex size-16 items-center justify-center rounded-full bg-[#eff4ff]">
         <Icon src={ic.ticketOn} size={32} />
       </span>
-      <h2 className="text-xl font-semibold">কোনো সক্রিয় সিরিয়াল নেই</h2>
-      <p className="text-base text-[#667085]">ডাক্তার বেছে নিয়ে সিরিয়াল নিন, তারপর এখানে লাইভ অবস্থা দেখতে পাবেন।</p>
-      <div className="w-full max-w-xs"><Btn onClick={onHome}>ডাক্তার খুঁজুন</Btn></div>
+      <h2 className="text-xl font-semibold">{t("কোনো সক্রিয় সিরিয়াল নেই")}</h2>
+      <p className="text-base text-[#667085]">{t("ডাক্তার বেছে নিয়ে সিরিয়াল নিন, তারপর এখানে লাইভ অবস্থা দেখতে পাবেন।")}</p>
+      <div className="w-full max-w-xs"><Btn onClick={onHome}>{t("ডাক্তার খুঁজুন")}</Btn></div>
     </main>
   );
 }
@@ -730,12 +865,12 @@ function HelpScreen() {
     <main className="flex w-full flex-1 flex-col gap-3 px-4 pb-6 pt-2">
       {faqs.map(([q, a]) => (
         <details key={q} className="group rounded-2xl border border-[#eaecf0] bg-white p-4">
-          <summary className="cursor-pointer list-none text-base font-semibold leading-[1.5] text-[#101828]">{q}</summary>
-          <p className="mt-2 text-sm leading-[1.5] text-[#667085]">{a}</p>
+          <summary className="cursor-pointer list-none text-base font-semibold leading-[1.5] text-[#101828]">{t(q)}</summary>
+          <p className="mt-2 text-sm leading-[1.5] text-[#667085]">{t(a)}</p>
         </details>
       ))}
       <a href="tel:16263" className="mt-2 flex h-14 w-full items-center justify-center rounded-xl border-[1.5px] border-[#b2ccff] bg-[#eff4ff] text-base font-semibold text-[#155eef]">
-        হেল্পলাইনে ফোন করুন (১৬২৬৩)
+        {t("হেল্পলাইনে ফোন করুন (১৬২৬৩)")}
       </a>
     </main>
   );
@@ -754,10 +889,10 @@ function CancelDialog({ serial, onConfirm, onDismiss }: { serial: number; onConf
         <span className="flex size-14 items-center justify-center rounded-full bg-[#fef3f2]">
           <Icon src={ic.alert} size={28} />
         </span>
-        <h2 id="cd-title" className="text-xl font-semibold leading-[1.5]">সিরিয়াল বাতিল করবেন?</h2>
-        <p className="text-base leading-[1.5] text-[#667085]">সিরিয়াল {bn(serial)} বাতিল করলে অন্য রোগী এই সময়ের সুযোগ পাবেন। আপনি চাইলে আবার সিরিয়াল নিতে পারবেন।</p>
-        <Btn variant="danger" onClick={onConfirm}>হ্যাঁ, বাতিল করুন</Btn>
-        <Btn variant="secondary" onClick={onDismiss}>না, সিরিয়াল রাখুন</Btn>
+        <h2 id="cd-title" className="text-xl font-semibold leading-[1.5]">{t("সিরিয়াল বাতিল করবেন?")}</h2>
+        <p className="text-base leading-[1.5] text-[#667085]">{tr(`সিরিয়াল ${bn(serial)} বাতিল করলে অন্য রোগী এই সময়ের সুযোগ পাবেন। আপনি চাইলে আবার সিরিয়াল নিতে পারবেন।`, `If you cancel serial ${serial}, another patient will get this slot. You can book again anytime.`)}</p>
+        <Btn variant="danger" onClick={onConfirm}>{t("হ্যাঁ, বাতিল করুন")}</Btn>
+        <Btn variant="secondary" onClick={onDismiss}>{t("না, সিরিয়াল রাখুন")}</Btn>
       </div>
     </div>
   );
@@ -778,7 +913,7 @@ const EMPTY_FORM: PatientForm = { forSelf: true, name: "", phone: "", booker: ""
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [history, setHistory] = useState<Screen[]>([]);
-  const [lang, setLang] = useState<"bn" | "en">("bn");
+  const [lang, setLang] = useState<"bn" | "en">(() => (localStorage.getItem("lang") === "en" ? "en" : "bn"));
   const [doc, setDoc] = useState<Doctor>(DOCTORS[0]);
   const [day, setDay] = useState(0);
   const [serial, setSerial] = useState<number | null>(null);
@@ -844,14 +979,13 @@ export default function App() {
   };
   const toggleLang = () => {
     setLang((l) => (l === "bn" ? "en" : "bn"));
-    setToast(lang === "bn" ? "English version coming soon" : "বাংলা নির্বাচিত হয়েছে");
   };
   const confirmBooking = () => {
     if (Object.keys(patientErrors(form)).length) {
       setShowErrors(true);
       return;
     }
-    const ref = `BK-২৬১২${bn(DAYS[day].d)}-${bn(String(serial).padStart(3, "0"))}`;
+    const ref = `BK-2612${DAYS[day].d}-${String(serial).padStart(3, "0")}`;
     setBooking({ doctor: doc, day, serial: serial!, patient: form.name.trim(), phone: form.phone, ref });
     setNowServing(Math.max(1, serial! - 3));
     setForm(EMPTY_FORM);
@@ -867,18 +1001,23 @@ export default function App() {
     live: "লাইভ সিরিয়াল",
     help: "সাহায্য",
   };
+  L = lang;
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    localStorage.setItem("lang", lang);
+  }, [lang]);
   const navActive = screen === "home" ? "home" : screen === "live" ? "live" : screen === "help" ? "help" : null;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col bg-[#f8fafc] text-[#101828]">
-      {screen !== "home" && <Header title={titles[screen]!} onBack={screen === "confirm" ? () => reset("home") : back} lang={lang} onLang={toggleLang} />}
+      {screen !== "home" && <Header title={t(titles[screen]!)} onBack={screen === "confirm" ? () => reset("home") : back} lang={lang} onLang={toggleLang} />}
 
       {screen === "home" && <HomeScreen lang={lang} onLang={toggleLang} onOpen={(d) => { setDoc(d); go("details"); }} onBook={startBooking} />}
       {screen === "details" && (
         <>
           <DetailsScreen doc={doc} nowServing={booking?.doctor.id === doc.id ? nowServing : 11} />
           <BottomBar>
-            <Btn onClick={() => startBooking(doc)}>সিরিয়াল নিন</Btn>
+            <Btn onClick={() => startBooking(doc)}>{t("সিরিয়াল নিন")}</Btn>
           </BottomBar>
         </>
       )}
@@ -888,12 +1027,12 @@ export default function App() {
           <BottomBar>
             <div className="flex w-full items-center justify-between leading-[1.5]">
               <div className="flex flex-col">
-                <p className="text-lg font-semibold">{serial ? `আপনার সিরিয়াল: ${bn(serial)}` : "সিরিয়াল বাছাই করুন"}</p>
-                <p className="text-sm text-[#667085]">{serial ? `আনুমানিক সময়: ${timeLabel(doc.start + (serial - 1) * 12)}` : `${DAYS[day].long}, ${bn(DAYS[day].d)} ডিসেম্বর`}</p>
+                <p className="text-lg font-semibold">{serial ? `${t("আপনার সিরিয়াল")}: ${bn(serial)}` : t("সিরিয়াল বাছাই করুন")}</p>
+                <p className="text-sm text-[#667085]">{serial ? `${t("আনুমানিক সময়")}: ${timeLabel(doc.start + (serial - 1) * 12)}` : tr(`${DAYS[day].long}, ${bn(DAYS[day].d)} ডিসেম্বর`, `${t(DAYS[day].long)}, ${DAYS[day].d} December`)}</p>
               </div>
               <p className="text-lg font-semibold text-[#155eef]">{fmtFee(doc.fee)}</p>
             </div>
-            <Btn disabled={!serial} onClick={() => go("patient")}>পরের ধাপ</Btn>
+            <Btn disabled={!serial} onClick={() => go("patient")}>{t("পরের ধাপ")}</Btn>
           </BottomBar>
         </>
       )}
@@ -901,7 +1040,7 @@ export default function App() {
         <>
           <PatientScreen form={form} setForm={setForm} showErrors={showErrors} />
           <BottomBar>
-            <Btn onClick={confirmBooking}>সিরিয়াল নিশ্চিত করুন</Btn>
+            <Btn onClick={confirmBooking}>{t("সিরিয়াল নিশ্চিত করুন")}</Btn>
           </BottomBar>
         </>
       )}
@@ -918,12 +1057,12 @@ export default function App() {
           onConfirm={() => {
             setCancelOpen(false);
             setBooking(null);
-            setToast("সিরিয়াল বাতিল করা হয়েছে");
+            setToast(t("সিরিয়াল বাতিল করা হয়েছে"));
             reset("home");
           }}
         />
       )}
-      {toast && <Toast msg={toast} />}
+      {toast && <Toast msg={t(toast)} />}
     </div>
   );
 }
