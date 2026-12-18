@@ -488,6 +488,21 @@ function BottomBar({ children }: { children: ReactNode }) {
   return <div className="sticky bottom-0 z-10 flex w-full flex-col gap-3 border-t border-[#eaecf0] bg-white p-4">{children}</div>;
 }
 
+function StatusBar() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  const time = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, "0")}`;
+  return (
+    <div className="flex w-full items-center justify-between bg-[#f8fafc] px-5 pb-2.5 pt-[max(10px,env(safe-area-inset-top))] font-en text-sm leading-[1.4]">
+      <span className="font-semibold text-[#101828]">{time}</span>
+      <span className="text-[#667085]">4G · 72%</span>
+    </div>
+  );
+}
+
 function BottomNav({ active, onNav, hasBooking }: { active: "home" | "live" | "help"; onNav: (s: Screen) => void; hasBooking: boolean }) {
   const items = [
     { key: "home" as const, label: "হোম", on: ic.home, off: ic.homeOff },
@@ -1225,6 +1240,7 @@ export default function App() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col bg-[#f8fafc] text-[#101828]">
+      <StatusBar />
       {screen !== "home" && <Header title={t(titles[screen]!)} onBack={screen === "confirm" ? () => reset("home") : back} lang={lang} onLang={toggleLang} />}
 
       {screen === "home" && <HomeScreen lang={lang} onLang={toggleLang} onOpen={(d) => { setDoc(d); go("details"); }} onBook={startBooking} district={district} setDistrict={setDistrict} />}
