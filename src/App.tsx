@@ -34,6 +34,75 @@ const ic = {
 };
 
 const EN: Record<string, string> = {
+  "বাগেরহাট": "Bagerhat",
+  "বান্দরবান": "Bandarban",
+  "বরগুনা": "Barguna",
+  "বরিশাল": "Barishal",
+  "ভোলা": "Bhola",
+  "ব্রাহ্মণবাড়িয়া": "Brahmanbaria",
+  "চাঁদপুর": "Chandpur",
+  "চাঁপাইনবাবগঞ্জ": "Chapai Nawabganj",
+  "চট্টগ্রাম": "Chattogram",
+  "চুয়াডাঙ্গা": "Chuadanga",
+  "কুমিল্লা": "Cumilla",
+  "কক্সবাজার": "Cox's Bazar",
+  "ঢাকা": "Dhaka",
+  "দিনাজপুর": "Dinajpur",
+  "ফরিদপুর": "Faridpur",
+  "ফেনী": "Feni",
+  "গাইবান্ধা": "Gaibandha",
+  "গাজীপুর": "Gazipur",
+  "গোপালগঞ্জ": "Gopalganj",
+  "হবিগঞ্জ": "Habiganj",
+  "জামালপুর": "Jamalpur",
+  "যশোর": "Jashore",
+  "ঝালকাঠি": "Jhalokathi",
+  "ঝিনাইদহ": "Jhenaidah",
+  "জয়পুরহাট": "Joypurhat",
+  "খাগড়াছড়ি": "Khagrachhari",
+  "খুলনা": "Khulna",
+  "কিশোরগঞ্জ": "Kishoreganj",
+  "কুড়িগ্রাম": "Kurigram",
+  "কুষ্টিয়া": "Kushtia",
+  "লক্ষ্মীপুর": "Lakshmipur",
+  "লালমনিরহাট": "Lalmonirhat",
+  "মাদারীপুর": "Madaripur",
+  "মাগুরা": "Magura",
+  "মানিকগঞ্জ": "Manikganj",
+  "মেহেরপুর": "Meherpur",
+  "মৌলভীবাজার": "Moulvibazar",
+  "মুন্সীগঞ্জ": "Munshiganj",
+  "ময়মনসিংহ": "Mymensingh",
+  "নওগাঁ": "Naogaon",
+  "নড়াইল": "Narail",
+  "নারায়ণগঞ্জ": "Narayanganj",
+  "নরসিংদী": "Narsingdi",
+  "নাটোর": "Natore",
+  "নেত্রকোণা": "Netrokona",
+  "নীলফামারী": "Nilphamari",
+  "নোয়াখালী": "Noakhali",
+  "পাবনা": "Pabna",
+  "পঞ্চগড়": "Panchagarh",
+  "পটুয়াখালী": "Patuakhali",
+  "পিরোজপুর": "Pirojpur",
+  "রাজবাড়ী": "Rajbari",
+  "রাজশাহী": "Rajshahi",
+  "রাঙ্গামাটি": "Rangamati",
+  "রংপুর": "Rangpur",
+  "সাতক্ষীরা": "Satkhira",
+  "শরীয়তপুর": "Shariatpur",
+  "শেরপুর": "Sherpur",
+  "সিরাজগঞ্জ": "Sirajganj",
+  "সুনামগঞ্জ": "Sunamganj",
+  "সিলেট": "Sylhet",
+  "টাঙ্গাইল": "Tangail",
+  "ঠাকুরগাঁও": "Thakurgaon",
+  "জেলা বেছে নিন": "Choose district",
+  "জেলার নাম লিখুন": "Search district",
+  "কোনো জেলা পাওয়া যায়নি": "No district found",
+  "বন্ধ করুন": "Close",
+  "এই জেলায় এখনো কোনো ডাক্তার যুক্ত হয়নি।": "No doctors have been added in this district yet.",
+  "বগুড়ার ডাক্তার দেখুন": "See doctors in Bogura",
   "অন্য কারো জন্য": "For someone else",
   "অভিজ্ঞতা": "Experience",
   "আনুমানিক অপেক্ষা": "Estimated wait",
@@ -163,6 +232,73 @@ const EN: Record<string, string> = {
   "লাইভ সিরিয়াল": "Live serial",
 };
 
+const DISTRICTS: [string, string][] = [
+  ["বাগেরহাট", "Bagerhat"],
+  ["বান্দরবান", "Bandarban"],
+  ["বরগুনা", "Barguna"],
+  ["বরিশাল", "Barishal"],
+  ["ভোলা", "Bhola"],
+  ["বগুড়া", "Bogura"],
+  ["ব্রাহ্মণবাড়িয়া", "Brahmanbaria"],
+  ["চাঁদপুর", "Chandpur"],
+  ["চাঁপাইনবাবগঞ্জ", "Chapai Nawabganj"],
+  ["চট্টগ্রাম", "Chattogram"],
+  ["চুয়াডাঙ্গা", "Chuadanga"],
+  ["কুমিল্লা", "Cumilla"],
+  ["কক্সবাজার", "Cox's Bazar"],
+  ["ঢাকা", "Dhaka"],
+  ["দিনাজপুর", "Dinajpur"],
+  ["ফরিদপুর", "Faridpur"],
+  ["ফেনী", "Feni"],
+  ["গাইবান্ধা", "Gaibandha"],
+  ["গাজীপুর", "Gazipur"],
+  ["গোপালগঞ্জ", "Gopalganj"],
+  ["হবিগঞ্জ", "Habiganj"],
+  ["জামালপুর", "Jamalpur"],
+  ["যশোর", "Jashore"],
+  ["ঝালকাঠি", "Jhalokathi"],
+  ["ঝিনাইদহ", "Jhenaidah"],
+  ["জয়পুরহাট", "Joypurhat"],
+  ["খাগড়াছড়ি", "Khagrachhari"],
+  ["খুলনা", "Khulna"],
+  ["কিশোরগঞ্জ", "Kishoreganj"],
+  ["কুড়িগ্রাম", "Kurigram"],
+  ["কুষ্টিয়া", "Kushtia"],
+  ["লক্ষ্মীপুর", "Lakshmipur"],
+  ["লালমনিরহাট", "Lalmonirhat"],
+  ["মাদারীপুর", "Madaripur"],
+  ["মাগুরা", "Magura"],
+  ["মানিকগঞ্জ", "Manikganj"],
+  ["মেহেরপুর", "Meherpur"],
+  ["মৌলভীবাজার", "Moulvibazar"],
+  ["মুন্সীগঞ্জ", "Munshiganj"],
+  ["ময়মনসিংহ", "Mymensingh"],
+  ["নওগাঁ", "Naogaon"],
+  ["নড়াইল", "Narail"],
+  ["নারায়ণগঞ্জ", "Narayanganj"],
+  ["নরসিংদী", "Narsingdi"],
+  ["নাটোর", "Natore"],
+  ["নেত্রকোণা", "Netrokona"],
+  ["নীলফামারী", "Nilphamari"],
+  ["নোয়াখালী", "Noakhali"],
+  ["পাবনা", "Pabna"],
+  ["পঞ্চগড়", "Panchagarh"],
+  ["পটুয়াখালী", "Patuakhali"],
+  ["পিরোজপুর", "Pirojpur"],
+  ["রাজবাড়ী", "Rajbari"],
+  ["রাজশাহী", "Rajshahi"],
+  ["রাঙ্গামাটি", "Rangamati"],
+  ["রংপুর", "Rangpur"],
+  ["সাতক্ষীরা", "Satkhira"],
+  ["শরীয়তপুর", "Shariatpur"],
+  ["শেরপুর", "Sherpur"],
+  ["সিরাজগঞ্জ", "Sirajganj"],
+  ["সুনামগঞ্জ", "Sunamganj"],
+  ["সিলেট", "Sylhet"],
+  ["টাঙ্গাইল", "Tangail"],
+  ["ঠাকুরগাঁও", "Thakurgaon"],
+];
+
 let L: "bn" | "en" = "bn";
 const tr = (b: string, e: string) => (L === "en" ? e : b);
 const t = (s: string) => (L === "en" ? (EN[s] ?? s) : s);
@@ -196,6 +332,7 @@ type Doctor = {
   left: number;
   phone: string;
   tags: string[];
+  district: string;
 };
 
 const DOCTORS: Doctor[] = [
@@ -214,6 +351,7 @@ const DOCTORS: Doctor[] = [
     start: 16 * 60,
     left: 12,
     phone: "01712000000",
+    district: "বগুড়া",
     tags: ["মেডিসিন", "হৃদরোগ", "ডায়াবেটিস"],
   },
   {
@@ -231,6 +369,7 @@ const DOCTORS: Doctor[] = [
     start: 15 * 60 + 48,
     left: 3,
     phone: "01819000000",
+    district: "বগুড়া",
     tags: ["স্ত্রী রোগ", "শিশু রোগ"],
   },
 ];
@@ -424,7 +563,61 @@ function DoctorCard({ doc, onOpen, onBook }: { doc: Doctor; onOpen: () => void; 
   );
 }
 
-function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLang: () => void; onOpen: (d: Doctor) => void; onBook: (d: Doctor) => void }) {
+function DistrictPicker({ value, onSelect, onClose }: { value: string; onSelect: (d: string) => void; onClose: () => void }) {
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
+  const query = q.trim().toLowerCase();
+  const list = DISTRICTS.filter(([b, e]) => !query || b.includes(query) || e.toLowerCase().includes(query)).sort((a, b) =>
+    L === "en" ? a[1].localeCompare(b[1]) : a[0].localeCompare(b[0], "bn"),
+  );
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+      <div className="absolute inset-0 bg-[#101828]/60" onClick={onClose} />
+      <div role="dialog" aria-modal="true" aria-labelledby="dp-title" className="relative flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-[20px] bg-white sm:rounded-[20px]">
+        <div className="flex items-center justify-between px-5 pb-3 pt-5">
+          <h2 id="dp-title" className="text-xl font-semibold leading-[1.5]">{t("জেলা বেছে নিন")}</h2>
+          <button type="button" onClick={onClose} className="rounded-lg px-2 py-1 text-sm font-semibold text-[#155eef] hover:bg-[#eff4ff]">
+            {t("বন্ধ করুন")}
+          </button>
+        </div>
+        <div className="px-5 pb-3">
+          <label className="flex h-12 items-center gap-3 rounded-xl border-[1.5px] border-[#d0d5dd] bg-white px-4 focus-within:border-[#155eef]">
+            <Icon src={ic.search} size={20} />
+            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("জেলার নাম লিখুন")} aria-label={t("জেলার নাম লিখুন")} className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[#667085]" />
+          </label>
+          <p className="mt-2 text-sm text-[#667085]">{tr(`মোট ${bn(64)}টি জেলা`, "64 districts")}</p>
+        </div>
+        <ul className="flex-1 overflow-y-auto px-3 pb-4" role="listbox" aria-label={t("জেলা বেছে নিন")}>
+          {list.map(([b, e]) => {
+            const on = b === value;
+            return (
+              <li key={b}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={on}
+                  onClick={() => onSelect(b)}
+                  className={`flex h-12 w-full items-center justify-between rounded-xl px-3 text-left text-base transition ${on ? "bg-[#eff4ff] font-semibold text-[#155eef]" : "text-[#101828] hover:bg-[#f8fafc]"}`}
+                >
+                  <span>{L === "en" ? e : b}</span>
+                  <span className="text-sm text-[#667085]">{L === "en" ? b : e}</span>
+                </button>
+              </li>
+            );
+          })}
+          {list.length === 0 && <li className="p-6 text-center text-sm text-[#667085]">{t("কোনো জেলা পাওয়া যায়নি")}</li>}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function HomeScreen({ lang, onLang, onOpen, onBook, district, setDistrict }: { lang: "bn" | "en"; onLang: () => void; onOpen: (d: Doctor) => void; onBook: (d: Doctor) => void; district: string; setDistrict: (d: string) => void }) {
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [q, setQ] = useState("");
   const [spec, setSpec] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -432,17 +625,17 @@ function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLan
     () =>
       DOCTORS.filter((d) => {
         const text = [d.name, d.specialty, ...d.tags].map((x) => `${x} ${EN[x] ?? ""}`).join(" ").toLowerCase();
-        return (!q || text.includes(q.trim().toLowerCase())) && (!spec || d.tags.includes(spec));
+        return d.district === district && (!q || text.includes(q.trim().toLowerCase())) && (!spec || d.tags.includes(spec));
       }),
-    [q, spec],
+    [q, spec, district],
   );
   const visible = showAll ? list : list.slice(0, 2);
   return (
     <>
       <div className="flex w-full items-center justify-between px-4 py-1">
-        <button type="button" className="flex h-12 items-center gap-1.5 rounded-full border border-[#d0d5dd] bg-white px-4 transition hover:bg-[#f5f8ff]" aria-label={t("এলাকা: বগুড়া")}>
+        <button type="button" onClick={() => setPickerOpen(true)} aria-haspopup="dialog" className="flex h-12 items-center gap-1.5 rounded-full border border-[#d0d5dd] bg-white px-4 transition hover:bg-[#f5f8ff]" aria-label={`${t("জেলা বেছে নিন")}: ${t(district)}`}>
           <Icon src={ic.pinTop} size={18} />
-          <span className="text-sm font-semibold leading-[1.5] text-[#101828]">{t("বগুড়া")}</span>
+          <span className="text-sm font-semibold leading-[1.5] text-[#101828]">{t(district)}</span>
           <Icon src={ic.chevd} size={18} />
         </button>
         <LangToggle lang={lang} onToggle={onLang} />
@@ -498,9 +691,26 @@ function HomeScreen({ lang, onLang, onOpen, onBook }: { lang: "bn" | "en"; onLan
           ))}
         </div>
         {list.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-[#d0d5dd] bg-white p-6 text-center text-base text-[#667085]">{t("কোনো ডাক্তার পাওয়া যায়নি। অন্য নাম লিখে দেখুন।")}</div>
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-[#d0d5dd] bg-white p-6 text-center text-base text-[#667085]">
+            <p>{DOCTORS.some((d) => d.district === district) ? t("কোনো ডাক্তার পাওয়া যায়নি। অন্য নাম লিখে দেখুন।") : t("এই জেলায় এখনো কোনো ডাক্তার যুক্ত হয়নি।")}</p>
+            {district !== "বগুড়া" && (
+              <button type="button" onClick={() => setDistrict("বগুড়া")} className="rounded-lg px-2 py-1 text-sm font-semibold text-[#155eef] hover:bg-[#eff4ff]">
+                {t("বগুড়ার ডাক্তার দেখুন")}
+              </button>
+            )}
+          </div>
         )}
       </main>
+      {pickerOpen && (
+        <DistrictPicker
+          value={district}
+          onClose={() => setPickerOpen(false)}
+          onSelect={(d) => {
+            setDistrict(d);
+            setPickerOpen(false);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -913,6 +1123,11 @@ const EMPTY_FORM: PatientForm = { forSelf: true, name: "", phone: "", booker: ""
 export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [history, setHistory] = useState<Screen[]>([]);
+  const [district, setDistrictState] = useState(() => localStorage.getItem("district") ?? "বগুড়া");
+  const setDistrict = (d: string) => {
+    setDistrictState(d);
+    localStorage.setItem("district", d);
+  };
   const [lang, setLang] = useState<"bn" | "en">(() => (localStorage.getItem("lang") === "en" ? "en" : "bn"));
   const [doc, setDoc] = useState<Doctor>(DOCTORS[0]);
   const [day, setDay] = useState(0);
@@ -1012,7 +1227,7 @@ export default function App() {
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col bg-[#f8fafc] text-[#101828]">
       {screen !== "home" && <Header title={t(titles[screen]!)} onBack={screen === "confirm" ? () => reset("home") : back} lang={lang} onLang={toggleLang} />}
 
-      {screen === "home" && <HomeScreen lang={lang} onLang={toggleLang} onOpen={(d) => { setDoc(d); go("details"); }} onBook={startBooking} />}
+      {screen === "home" && <HomeScreen lang={lang} onLang={toggleLang} onOpen={(d) => { setDoc(d); go("details"); }} onBook={startBooking} district={district} setDistrict={setDistrict} />}
       {screen === "details" && (
         <>
           <DetailsScreen doc={doc} nowServing={booking?.doctor.id === doc.id ? nowServing : 11} />
