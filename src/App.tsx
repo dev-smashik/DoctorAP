@@ -335,7 +335,7 @@ type Doctor = {
   district: string;
 };
 
-const DOCTORS: Doctor[] = [
+const BASE_DOCTORS: Doctor[] = [
   {
     id: "rafiq",
     initial: "র",
@@ -374,6 +374,92 @@ const DOCTORS: Doctor[] = [
   },
 ];
 
+/* ---------- generated doctors: at least 3 per district ---------- */
+const NAMES: [string, string][] = [
+  ["মোঃ আরিফুল হক", "Md. Ariful Haque"], ["ফারহানা ইয়াসমিন", "Farhana Yasmin"], ["মোঃ কামরুল হাসান", "Md. Kamrul Hasan"],
+  ["সাবরিনা আক্তার", "Sabrina Akter"], ["মোঃ মাহমুদুল করিম", "Md. Mahmudul Karim"], ["তানজিলা রহমান", "Tanzila Rahman"],
+  ["মোঃ শফিকুল আলম", "Md. Shafiqul Alam"], ["নাসরিন সুলতানা", "Nasrin Sultana"], ["মোঃ জাহিদ হোসেন", "Md. Zahid Hossain"],
+  ["রুমানা পারভীন", "Rumana Parvin"], ["মোঃ সাইফুল ইসলাম", "Md. Saiful Islam"], ["শারমিন জাহান", "Sharmin Jahan"],
+  ["মোঃ আনোয়ার হোসেন", "Md. Anwar Hossain"], ["মাহবুবা খাতুন", "Mahbuba Khatun"], ["মোঃ রেজাউল করিম", "Md. Rezaul Karim"],
+  ["ইশরাত জাহান", "Ishrat Jahan"], ["মোঃ তৌহিদুল ইসলাম", "Md. Tauhidul Islam"], ["সুমাইয়া হক", "Sumaiya Haque"],
+  ["মোঃ নাজমুল হুদা", "Md. Nazmul Huda"], ["আফরোজা বেগম", "Afroza Begum"], ["মোঃ হাবিবুর রহমান", "Md. Habibur Rahman"],
+  ["লায়লা আরজুমান্দ", "Laila Arjumand"], ["মোঃ মিজানুর রহমান", "Md. Mizanur Rahman"], ["নুসরাত ফারজানা", "Nusrat Farzana"],
+];
+const SPECS: { tag: string; bn: string; en: string; degBn: string; degEn: string }[] = [
+  { tag: "মেডিসিন", bn: "মেডিসিন বিশেষজ্ঞ", en: "Medicine Specialist", degBn: "এমবিবিএস, এফসিপিএস (মেডিসিন)", degEn: "MBBS, FCPS (Medicine)" },
+  { tag: "শিশু রোগ", bn: "শিশু রোগ বিশেষজ্ঞ", en: "Paediatrics Specialist", degBn: "এমবিবিএস, ডিসিএইচ", degEn: "MBBS, DCH" },
+  { tag: "স্ত্রী রোগ", bn: "স্ত্রী রোগ ও প্রসূতি বিশেষজ্ঞ", en: "Gynae & Obstetrics Specialist", degBn: "এমবিবিএস, এফসিপিএস (গাইনি)", degEn: "MBBS, FCPS (Gynae)" },
+  { tag: "হৃদরোগ", bn: "হৃদরোগ বিশেষজ্ঞ", en: "Cardiology Specialist", degBn: "এমবিবিএস, এমডি (কার্ডিওলজি)", degEn: "MBBS, MD (Cardiology)" },
+];
+const CLINICS: [string, string][] = [
+  ["পপুলার ডায়াগনস্টিক সেন্টার", "Popular Diagnostic Centre"], ["ল্যাবএইড হাসপাতাল", "Labaid Hospital"],
+  ["সেবা ক্লিনিক", "Sheba Clinic"], ["আল-আমিন হাসপাতাল", "Al-Amin Hospital"], ["জনতা ক্লিনিক", "Janata Clinic"],
+  ["ইবনে সিনা ডায়াগনস্টিক", "Ibn Sina Diagnostic"], ["মডার্ন হাসপাতাল", "Modern Hospital"], ["শান্তি ক্লিনিক", "Shanti Clinic"],
+];
+const SCHEDULES: { start: number; bn: string; en: string; longBn: string; longEn: string }[] = [
+  { start: 16 * 60, bn: "শনি–বৃহঃ · বিকাল ৪টা – রাত ৯টা", en: "Sat–Thu · 4 PM – 9 PM", longBn: "শনি–বৃহঃ, বিকাল ৪টা – রাত ৯টা (শুক্রবার বন্ধ)", longEn: "Sat–Thu, 4 PM – 9 PM (closed Friday)" },
+  { start: 15 * 60, bn: "শনি–বুধ · বিকাল ৩টা – রাত ৮টা", en: "Sat–Wed · 3 PM – 8 PM", longBn: "শনি–বুধ, বিকাল ৩টা – রাত ৮টা (বৃহঃ ও শুক্র বন্ধ)", longEn: "Sat–Wed, 3 PM – 8 PM (closed Thu & Fri)" },
+  { start: 17 * 60, bn: "রবি–বৃহঃ · বিকাল ৫টা – রাত ১০টা", en: "Sun–Thu · 5 PM – 10 PM", longBn: "রবি–বৃহঃ, বিকাল ৫টা – রাত ১০টা (শুক্র ও শনি বন্ধ)", longEn: "Sun–Thu, 5 PM – 10 PM (closed Fri & Sat)" },
+];
+function rng(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const enDigits = (s: string) => s.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
+const GENERATED: Doctor[] = DISTRICTS.flatMap(([dBn, dEn], di) => {
+  const r = rng(di * 977 + 13);
+  const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
+  const count = dBn === "বগুড়া" ? 1 : 3 + (r() < 0.35 ? 1 : 0);
+  const used = new Set<number>();
+  return Array.from({ length: count }, (_, k) => {
+    let ni = Math.floor(r() * NAMES.length);
+    while (used.has(ni)) ni = (ni + 1) % NAMES.length;
+    used.add(ni);
+    const [nBn, nEn] = NAMES[ni];
+    const sp = SPECS[(di + k) % SPECS.length];
+    const [cBn, cEn] = pick(CLINICS);
+    const sc = pick(SCHEDULES);
+    const years = 6 + Math.floor(r() * 20);
+    const yearsBn = String(years).replace(/\d/g, (x) => "০১২৩৪৫৬৭৮৯"[+x]);
+    const fee = [500, 600, 700, 800, 1000, 1200][Math.floor(r() * 6)];
+    const doc: Doctor = {
+      id: `${dEn.toLowerCase().replace(/[^a-z]/g, "")}-${k}`,
+      initial: nBn.replace("মোঃ ", "")[0],
+      name: `ডা. ${nBn}`,
+      specialty: sp.bn,
+      degree: sp.degBn,
+      chamber: `${cBn}, ${dBn} সদর, ${dBn}`,
+      chamberShort: `${cBn}, ${dBn}`,
+      schedule: sc.bn,
+      scheduleLong: sc.longBn,
+      experience: `${yearsBn} বছরের বেশি`,
+      fee,
+      start: sc.start,
+      left: 2 + Math.floor(r() * 14),
+      phone: `017${String(10000000 + Math.floor(r() * 89999999))}`,
+      tags: [sp.tag],
+      district: dBn,
+    };
+    Object.assign(EN, {
+      [doc.name]: `Dr. ${nEn}`,
+      [doc.specialty]: sp.en,
+      [doc.degree]: sp.degEn,
+      [doc.chamber]: `${cEn}, ${dEn} Sadar, ${dEn}`,
+      [doc.chamberShort]: `${cEn}, ${dEn}`,
+      [doc.schedule]: sc.en,
+      [doc.scheduleLong]: sc.longEn,
+      [doc.experience]: `${enDigits(yearsBn)}+ years`,
+    });
+    return doc;
+  });
+});
+const DOCTORS: Doctor[] = [...BASE_DOCTORS, ...GENERATED];
+const initialEn = (doc: Doctor) => (EN[doc.name] ?? "").replace("Dr. ", "").replace("Md. ", "")[0] ?? "";
+
 const DAYS = [
   { short: "শনি", long: "শনিবার", d: 19 },
   { short: "রবি", long: "রবিবার", d: 20 },
@@ -383,8 +469,10 @@ const DAYS = [
 ];
 const SERIALS = Array.from({ length: 12 }, (_, i) => 13 + i);
 const bookedFor = (doc: Doctor, day: number) => {
-  if (day === 0) return doc.id === "rafiq" ? [13, 16] : [13, 14, 15, 16, 17, 19, 20, 22, 24];
-  return SERIALS.filter((s) => (s * 7 + day * 3 + doc.fee) % 5 === 0);
+  if (day === 0 && doc.id === "rafiq") return [13, 16];
+  if (day === 0 && doc.id === "nusrat") return [13, 14, 15, 16, 17, 19, 20, 22, 24];
+  const h = [...doc.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return SERIALS.filter((s) => (s * 7 + day * 3 + doc.fee + h) % 4 === 0);
 };
 const fmtFee = (f: number) => `৳ ${bn(f.toLocaleString("en-US"))}`;
 
@@ -570,7 +658,7 @@ function DoctorCard({ doc, onOpen, onBook }: { doc: Doctor; onOpen: () => void; 
     <article className="flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4 drop-shadow-[0px_4px_6px_#10182814]">
       <button type="button" onClick={onOpen} className="flex w-full flex-col gap-4 rounded-xl text-left">
         <div className="flex w-full items-center gap-3">
-          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-2xl font-bold text-[#155eef]">{tr(doc.initial, doc.id === "rafiq" ? "R" : "N")}</div>
+          <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-2xl font-bold text-[#155eef]">{tr(doc.initial, initialEn(doc))}</div>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[1.5]">
             <p className="text-lg font-semibold text-[#101828]">{t(doc.name)}</p>
             <p className="text-base text-[#667085]">{t(doc.specialty)}</p>
@@ -772,7 +860,7 @@ function DetailsScreen({ doc, nowServing }: { doc: Doctor; nowServing: number })
   return (
     <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
       <section className="flex w-full items-center gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
-        <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-[32px] font-bold text-[#155eef]">{tr(doc.initial, doc.id === "rafiq" ? "R" : "N")}</div>
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-[32px] font-bold text-[#155eef]">{tr(doc.initial, initialEn(doc))}</div>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[1.5]">
           <p className="text-xl font-semibold text-[#101828]">{t(doc.name)}</p>
           <p className="text-base text-[#667085]">{t(doc.specialty)}</p>
