@@ -875,12 +875,12 @@ function HomeScreen({ lang, onLang, onOpen, onBook, district, setDistrict }: { l
                 type="button"
                 aria-pressed={on}
                 onClick={() => setSpec(on ? null : s.label)}
-                className={`flex flex-col items-center gap-2 rounded-2xl border px-1 py-3 transition ${on ? "border-[#155eef] bg-[#eff4ff]" : "border-[#eaecf0] bg-white hover:border-[#b2ccff]"}`}
+                className={`flex min-w-0 flex-col items-center gap-2 rounded-2xl border px-1 py-3 transition ${on ? "border-[#155eef] bg-[#eff4ff]" : "border-[#eaecf0] bg-white hover:border-[#b2ccff]"}`}
               >
                 <span className="flex size-12 items-center justify-center rounded-full bg-[#eff4ff]">
                   <Icon src={s.icon} size={24} />
                 </span>
-                <span className="text-center text-sm font-semibold leading-[1.5] text-[#101828]">{t(s.label)}</span>
+                <span lang={L} className="w-full text-center text-sm font-semibold leading-[1.3] text-[#101828] [hyphens:auto] [overflow-wrap:anywhere]">{t(s.label)}</span>
               </button>
             );
           })}
