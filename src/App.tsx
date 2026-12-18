@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 const A = (f: string) => `/assets/${f}`;
 const ic = {
@@ -34,6 +34,28 @@ const ic = {
 };
 
 const EN: Record<string, string> = {
+  "খুঁজুন": "Search",
+  "শিডিউল": "Schedule",
+  "প্রোফাইল": "Profile",
+  "প্রধান মেনু": "Main menu",
+  "আমার ডাক্তার থেকে সরান": "Remove from My Doctor",
+  "আমার ডাক্তারে যোগ করুন": "Add to My Doctor",
+  "আমার ডাক্তার থেকে সরানো হয়েছে": "Removed from My Doctor",
+  "আমার ডাক্তারে যোগ হয়েছে": "Added to My Doctor",
+  "কোনো ডাক্তার সেভ করা নেই": "No saved doctors",
+  "ডাক্তারের কার্ডে হার্ট চিহ্নে চাপ দিন, তাহলে এখানে দ্রুত খুঁজে পাবেন।": "Tap the heart on a doctor's card to find them here quickly.",
+  "দয়া করে আপনার নাম লিখুন": "Please enter your name",
+  "প্রোফাইল সেভ হয়েছে": "Profile saved",
+  "নাম যোগ করুন": "Add your name",
+  "মোবাইল নম্বর যোগ করুন": "Add mobile number",
+  "ব্যক্তিগত তথ্য": "Personal info",
+  "আপনার নাম": "Your name",
+  "নিজের জন্য সিরিয়াল নিলে এই তথ্য আগে থেকে বসে যাবে": "Used to prefill bookings made for yourself",
+  "সেভ করুন": "Save",
+  "সেটিংস": "Settings",
+  "ভাষা": "Language",
+  "জেলা": "District",
+  "সাহায্য ও প্রশ্ন": "Help & FAQ",
   "বাগেরহাট": "Bagerhat",
   "বান্দরবান": "Bandarban",
   "বরগুনা": "Barguna",
@@ -476,7 +498,8 @@ const bookedFor = (doc: Doctor, day: number) => {
 };
 const fmtFee = (f: number) => `৳ ${bn(f.toLocaleString("en-US"))}`;
 
-type Screen = "home" | "details" | "serial" | "patient" | "confirm" | "live" | "help";
+type Screen = "home" | "details" | "serial" | "patient" | "confirm" | "live" | "help" | "mydoctors" | "profile";
+type Tab = "home" | "live" | "mydoctors" | "profile";
 type Booking = {
   doctor: Doctor;
   day: number;
@@ -615,31 +638,84 @@ function StatusBar() {
   );
 }
 
-function BottomNav({ active, onNav, hasBooking }: { active: "home" | "live" | "help"; onNav: (s: Screen) => void; hasBooking: boolean }) {
-  const items = [
-    { key: "home" as const, label: "হোম", on: ic.home, off: ic.homeOff },
-    { key: "live" as const, label: "আমার সিরিয়াল", on: ic.ticketOn, off: ic.ticket },
-    { key: "help" as const, label: "সাহায্য", on: ic.help, off: ic.help },
+function NavIcon({ name, on }: { name: Tab; on: boolean }) {
+  const p = { width: 28, height: 28, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "home")
+    return on ? (
+      <svg {...p} stroke="none" fill="currentColor"><path d="M10.6 2.6a2.2 2.2 0 0 1 2.8 0l7 5.8c.5.4.8 1 .8 1.7V19a3 3 0 0 1-3 3H5.8a3 3 0 0 1-3-3v-8.9c0-.7.3-1.3.8-1.7l7-5.8Z" /><rect x="9" y="15" width="6" height="1.8" rx=".9" fill="#fff" /></svg>
+    ) : (
+      <svg {...p}><path d="M3.5 10.1c0-.5.2-1 .6-1.3l7-5.7a1.4 1.4 0 0 1 1.8 0l7 5.7c.4.3.6.8.6 1.3V19a2.2 2.2 0 0 1-2.2 2.2H5.7A2.2 2.2 0 0 1 3.5 19v-8.9Z" /><path d="M9.5 16h5" /></svg>
+    );
+  if (name === "live")
+    return (
+      <svg {...p} fill={on ? "currentColor" : "none"}><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.5" /><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke={on ? "#fff" : "currentColor"} /></svg>
+    );
+  if (name === "mydoctors")
+    return (
+      <svg {...p}><circle cx="12" cy="5.5" r="2.7" fill={on ? "currentColor" : "none"} /><path d="M12 21s-7-4.2-7-9.1A3.6 3.6 0 0 1 12 10a3.6 3.6 0 0 1 7 1.9C19 16.8 12 21 12 21Z" fill={on ? "currentColor" : "none"} /></svg>
+    );
+  return (
+    <svg {...p}><circle cx="12" cy="7.5" r="4" fill={on ? "currentColor" : "none"} /><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v.5h-15v-.5Z" fill={on ? "currentColor" : "none"} /></svg>
+  );
+}
+
+function BottomNav({ active, onNav, hasBooking, favCount }: { active: Tab; onNav: (s: Screen) => void; hasBooking: boolean; favCount: number }) {
+  const items: { key: Tab; label: string }[] = [
+    { key: "home", label: "খুঁজুন" },
+    { key: "live", label: "শিডিউল" },
+    { key: "mydoctors", label: "আমার ডাক্তার" },
+    { key: "profile", label: "প্রোফাইল" },
   ];
   return (
-    <nav className="sticky bottom-0 z-10 flex h-[72px] w-full items-center border-t border-[#eaecf0] bg-white">
-      {items.map((it) => {
-        const isOn = active === it.key;
-        return (
-          <button
-            key={it.key}
-            type="button"
-            aria-current={isOn ? "page" : undefined}
-            onClick={() => onNav(it.key)}
-            className="relative flex h-16 flex-1 flex-col items-center justify-center gap-0.5"
-          >
-            <Icon src={isOn ? it.on : it.off} size={24} />
-            <span className={`text-sm font-semibold leading-[1.5] ${isOn ? "text-[#155eef]" : "text-[#667085]"}`}>{t(it.label)}</span>
-            {it.key === "live" && hasBooking && !isOn && <span className="absolute right-[30%] top-2 size-2 rounded-full bg-[#d92d20]" />}
-          </button>
-        );
-      })}
+    <nav aria-label={t("প্রধান মেনু")} className="sticky bottom-0 z-20 w-full border-t border-[#eaecf0] bg-white/95 backdrop-blur">
+      <div className="flex w-full items-stretch pt-2">
+        {items.map((it) => {
+          const isOn = active === it.key;
+          const badge = it.key === "live" ? hasBooking : it.key === "mydoctors" ? favCount > 0 : false;
+          return (
+            <button
+              key={it.key}
+              type="button"
+              aria-current={isOn ? "page" : undefined}
+              onClick={() => onNav(it.key)}
+              className={`relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-xl transition-colors ${isOn ? "text-[#155eef]" : "text-[#667085] hover:text-[#344054]"}`}
+            >
+              <NavIcon name={it.key} on={isOn} />
+              <span className="text-[15px] font-semibold leading-[1.3]">{t(it.label)}</span>
+              {badge && !isOn && <span className="absolute left-1/2 top-0.5 ml-2.5 size-2.5 rounded-full border-2 border-white bg-[#d92d20]" />}
+            </button>
+          );
+        })}
+      </div>
+      {/* iOS home indicator */}
+      <div className="flex h-[34px] items-end justify-center pb-2" style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}>
+        <span className="h-[5px] w-[134px] rounded-full bg-[#101828]" />
+      </div>
     </nav>
+  );
+}
+
+/* favourites */
+const FavContext = createContext<{ favs: string[]; toggle: (id: string) => void }>({ favs: [], toggle: () => {} });
+
+function FavButton({ id }: { id: string }) {
+  const { favs, toggle } = useContext(FavContext);
+  const on = favs.includes(id);
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label={on ? t("আমার ডাক্তার থেকে সরান") : t("আমার ডাক্তারে যোগ করুন")}
+      onClick={(e) => {
+        e.stopPropagation();
+        toggle(id);
+      }}
+      className={`flex size-11 shrink-0 items-center justify-center rounded-full border transition ${on ? "border-[#fecdca] bg-[#fef3f2] text-[#d92d20]" : "border-[#eaecf0] bg-white text-[#667085] hover:text-[#d92d20]"}`}
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+        <path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6Z" />
+      </svg>
+    </button>
   );
 }
 
@@ -655,8 +731,11 @@ const SPECIALTIES = [
 function DoctorCard({ doc, onOpen, onBook }: { doc: Doctor; onOpen: () => void; onBook: () => void }) {
   const many = doc.left > 5;
   return (
-    <article className="flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4 drop-shadow-[0px_4px_6px_#10182814]">
-      <button type="button" onClick={onOpen} className="flex w-full flex-col gap-4 rounded-xl text-left">
+    <article className="relative flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4 drop-shadow-[0px_4px_6px_#10182814]">
+      <div className="absolute right-3 top-3 z-[1]">
+        <FavButton id={doc.id} />
+      </div>
+      <button type="button" onClick={onOpen} className="flex w-full flex-col gap-4 rounded-xl pr-12 text-left">
         <div className="flex w-full items-center gap-3">
           <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#eff4ff] text-2xl font-bold text-[#155eef]">{tr(doc.initial, initialEn(doc))}</div>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5 leading-[1.5]">
@@ -866,6 +945,7 @@ function DetailsScreen({ doc, nowServing }: { doc: Doctor; nowServing: number })
           <p className="text-base text-[#667085]">{t(doc.specialty)}</p>
           <p className="text-sm text-[#667085]">{t(doc.degree)}</p>
         </div>
+        <FavButton id={doc.id} />
       </section>
       <section className="flex w-full flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
         <Fact icon={ic.pin} label={t("চেম্বার")} value={t(doc.chamber)} />
@@ -1194,6 +1274,88 @@ function EmptyLive({ onHome }: { onHome: () => void }) {
   );
 }
 
+function MyDoctorsScreen({ onOpen, onBook, onFind }: { onOpen: (d: Doctor) => void; onBook: (d: Doctor) => void; onFind: () => void }) {
+  const { favs } = useContext(FavContext);
+  const list = favs.map((id) => DOCTORS.find((d) => d.id === id)).filter(Boolean) as Doctor[];
+  if (!list.length)
+    return (
+      <main className="flex w-full flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center leading-[1.5]">
+        <span className="flex size-16 items-center justify-center rounded-full bg-[#fef3f2] text-[#d92d20]">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6Z" /></svg>
+        </span>
+        <h2 className="text-xl font-semibold">{t("কোনো ডাক্তার সেভ করা নেই")}</h2>
+        <p className="text-base text-[#667085]">{t("ডাক্তারের কার্ডে হার্ট চিহ্নে চাপ দিন, তাহলে এখানে দ্রুত খুঁজে পাবেন।")}</p>
+        <div className="w-full max-w-xs"><Btn onClick={onFind}>{t("ডাক্তার খুঁজুন")}</Btn></div>
+      </main>
+    );
+  return (
+    <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
+      <p className="text-sm leading-[1.5] text-[#667085]">{tr(`${bn(list.length)} জন ডাক্তার সেভ করা আছে`, `${list.length} saved doctor${list.length > 1 ? "s" : ""}`)}</p>
+      <div className="grid w-full gap-5 md:grid-cols-2">
+        {list.map((d) => (
+          <DoctorCard key={d.id} doc={d} onOpen={() => onOpen(d)} onBook={() => onBook(d)} />
+        ))}
+      </div>
+    </main>
+  );
+}
+
+type Profile = { name: string; phone: string };
+
+function ProfileScreen({ profile, setProfile, lang, setLang, district, onHelp, onToast }: { profile: Profile; setProfile: (p: Profile) => void; lang: "bn" | "en"; setLang: (l: "bn" | "en") => void; district: string; onHelp: () => void; onToast: (m: string) => void }) {
+  const [draft, setDraft] = useState(profile);
+  const [err, setErr] = useState<{ name?: string; phone?: string }>({});
+  const dirty = draft.name !== profile.name || draft.phone !== profile.phone;
+  const save = () => {
+    const e: typeof err = {};
+    if (draft.name.trim().length < 3) e.name = "দয়া করে আপনার নাম লিখুন";
+    if (draft.phone && !validPhone(draft.phone)) e.phone = "সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন";
+    setErr(e);
+    if (Object.keys(e).length) return;
+    setProfile({ name: draft.name.trim(), phone: draft.phone.trim() });
+    onToast("প্রোফাইল সেভ হয়েছে");
+  };
+  const initial = (profile.name.trim()[0] ?? "?").toUpperCase();
+  return (
+    <main className="flex w-full flex-1 flex-col gap-4 px-4 pb-6 pt-2">
+      <section className="flex items-center gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#155eef] text-2xl font-bold text-white">{initial}</div>
+        <div className="flex min-w-0 flex-1 flex-col leading-[1.5]">
+          <p className="truncate text-xl font-semibold">{profile.name || t("নাম যোগ করুন")}</p>
+          <p className="text-sm text-[#667085]">{profile.phone ? bn(profile.phone) : t("মোবাইল নম্বর যোগ করুন")}</p>
+        </div>
+      </section>
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#eaecf0] bg-white p-4">
+        <h2 className="text-lg font-semibold leading-[1.5]">{t("ব্যক্তিগত তথ্য")}</h2>
+        <Field id="p-name" label={t("আপনার নাম")} value={draft.name} onChange={(v) => setDraft({ ...draft, name: v })} placeholder={t("পুরো নাম লিখুন")} helper={t("নিজের জন্য সিরিয়াল নিলে এই তথ্য আগে থেকে বসে যাবে")} error={err.name} />
+        <Field id="p-phone" type="tel" label={t("মোবাইল নম্বর")} value={draft.phone} onChange={(v) => setDraft({ ...draft, phone: v })} placeholder={t("০১XXX-XXXXXX")} helper={t("এই নম্বরে বুকিং ও রিমাইন্ডার এসএমএস যাবে")} error={err.phone} />
+        <Btn onClick={save} disabled={!dirty}>{t("সেভ করুন")}</Btn>
+      </section>
+      <section className="flex flex-col gap-3 rounded-2xl border border-[#eaecf0] bg-white p-4">
+        <h2 className="text-lg font-semibold leading-[1.5]">{t("সেটিংস")}</h2>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-base">{t("ভাষা")}</span>
+          <div role="radiogroup" className="flex rounded-full bg-[#f2f4f7] p-1">
+            {(["bn", "en"] as const).map((l) => (
+              <button key={l} type="button" role="radio" aria-checked={lang === l} onClick={() => setLang(l)} className={`h-10 rounded-full px-4 text-sm font-semibold transition ${lang === l ? "bg-white text-[#155eef] shadow" : "text-[#667085]"}`}>
+                {l === "bn" ? "বাংলা" : "English"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-3 border-t border-[#eaecf0] pt-3">
+          <span className="text-base">{t("জেলা")}</span>
+          <span className="text-base font-semibold text-[#155eef]">{t(district)}</span>
+        </div>
+      </section>
+      <button type="button" onClick={onHelp} className="flex h-14 w-full items-center justify-between rounded-2xl border border-[#eaecf0] bg-white px-4 text-base font-semibold hover:bg-[#f8fafc]">
+        <span className="flex items-center gap-3"><Icon src={ic.help} size={24} />{t("সাহায্য ও প্রশ্ন")}</span>
+        <span aria-hidden className="text-[#667085]">›</span>
+      </button>
+    </main>
+  );
+}
+
 function HelpScreen() {
   const faqs = [
     ["কিভাবে সিরিয়াল নেব?", "হোম থেকে ডাক্তার বেছে নিন, দিন ও খালি সিরিয়াল নির্বাচন করুন, রোগীর তথ্য দিয়ে নিশ্চিত করুন।"],
@@ -1240,7 +1402,7 @@ function CancelDialog({ serial, onConfirm, onDismiss }: { serial: number; onConf
 
 function Toast({ msg }: { msg: string }) {
   return (
-    <div role="status" className="fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#101828] px-4 py-3 text-sm font-semibold text-white shadow-lg">
+    <div role="status" className="fixed bottom-32 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#101828] px-4 py-3 text-sm font-semibold text-white shadow-lg">
       {msg}
     </div>
   );
@@ -1285,6 +1447,31 @@ export default function App() {
   });
   const [cancelOpen, setCancelOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [favs, setFavs] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem("favs") ?? "[]");
+    } catch {
+      return [];
+    }
+  });
+  const toggleFav = (id: string) =>
+    setFavs((f) => {
+      const next = f.includes(id) ? f.filter((x) => x !== id) : [...f, id];
+      localStorage.setItem("favs", JSON.stringify(next));
+      setToast(f.includes(id) ? "আমার ডাক্তার থেকে সরানো হয়েছে" : "আমার ডাক্তারে যোগ হয়েছে");
+      return next;
+    });
+  const [profile, setProfileState] = useState<Profile>(() => {
+    try {
+      return { name: "", phone: "", ...JSON.parse(localStorage.getItem("profile") ?? "{}") };
+    } catch {
+      return { name: "", phone: "" };
+    }
+  });
+  const setProfile = (p: Profile) => {
+    setProfileState(p);
+    localStorage.setItem("profile", JSON.stringify(p));
+  };
 
   useEffect(() => {
     if (booking) {
@@ -1327,6 +1514,7 @@ export default function App() {
     setDoc(d);
     setDay(0);
     setSerial(null);
+    setForm({ ...EMPTY_FORM, name: profile.name, phone: profile.phone });
     go("serial");
   };
   const toggleLang = () => {
@@ -1352,15 +1540,18 @@ export default function App() {
     confirm: "বুকিং নিশ্চিত",
     live: "লাইভ সিরিয়াল",
     help: "সাহায্য",
+    mydoctors: "আমার ডাক্তার",
+    profile: "প্রোফাইল",
   };
   L = lang;
   useEffect(() => {
     document.documentElement.lang = lang;
     localStorage.setItem("lang", lang);
   }, [lang]);
-  const navActive = screen === "home" ? "home" : screen === "live" ? "live" : screen === "help" ? "help" : null;
+  const navActive: Tab | null = screen === "home" || screen === "live" || screen === "mydoctors" || screen === "profile" ? screen : screen === "help" ? "profile" : null;
 
   return (
+    <FavContext.Provider value={{ favs, toggle: toggleFav }}>
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col bg-[#f8fafc] text-[#101828]">
       <StatusBar />
       {screen !== "home" && <Header title={t(titles[screen]!)} onBack={screen === "confirm" ? () => reset("home") : back} lang={lang} onLang={toggleLang} />}
@@ -1401,7 +1592,10 @@ export default function App() {
       {screen === "live" && (booking ? <LiveScreen b={booking} nowServing={nowServing} onCancel={() => setCancelOpen(true)} /> : <EmptyLive onHome={() => reset("home")} />)}
       {screen === "help" && <HelpScreen />}
 
-      {navActive && <BottomNav active={navActive} onNav={(s) => reset(s)} hasBooking={!!booking} />}
+      {screen === "mydoctors" && <MyDoctorsScreen onOpen={(d) => { setDoc(d); go("details"); }} onBook={startBooking} onFind={() => reset("home")} />}
+      {screen === "profile" && <ProfileScreen profile={profile} setProfile={setProfile} lang={lang} setLang={setLang} district={district} onHelp={() => go("help")} onToast={setToast} />}
+
+      {navActive && <BottomNav active={navActive} onNav={(s) => reset(s)} hasBooking={!!booking} favCount={favs.length} />}
 
       {cancelOpen && booking && (
         <CancelDialog
@@ -1417,5 +1611,6 @@ export default function App() {
       )}
       {toast && <Toast msg={t(toast)} />}
     </div>
+    </FavContext.Provider>
   );
 }
