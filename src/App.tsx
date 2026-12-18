@@ -667,7 +667,7 @@ function BottomNav({ active, onNav, hasBooking, favCount }: { active: Tab; onNav
     { key: "profile", label: "প্রোফাইল" },
   ];
   return (
-    <nav aria-label={t("প্রধান মেনু")} className="sticky bottom-0 z-20 w-full border-t border-[#eaecf0] bg-white/95 backdrop-blur">
+    <nav aria-label={t("প্রধান মেনু")} className="fixed inset-x-0 bottom-0 z-20 mx-auto w-full max-w-3xl border-t border-[#eaecf0] bg-white/95 backdrop-blur">
       <div className="flex w-full items-stretch pt-2">
         {items.map((it) => {
           const isOn = active === it.key;
@@ -1595,6 +1595,7 @@ export default function App() {
       {screen === "mydoctors" && <MyDoctorsScreen onOpen={(d) => { setDoc(d); go("details"); }} onBook={startBooking} onFind={() => reset("home")} />}
       {screen === "profile" && <ProfileScreen profile={profile} setProfile={setProfile} lang={lang} setLang={setLang} district={district} onHelp={() => go("help")} onToast={setToast} />}
 
+      {navActive && <div aria-hidden className="h-[110px] shrink-0" style={{ height: "calc(100px + env(safe-area-inset-bottom))" }} />}
       {navActive && <BottomNav active={navActive} onNav={(s) => reset(s)} hasBooking={!!booking} favCount={favs.length} />}
 
       {cancelOpen && booking && (
