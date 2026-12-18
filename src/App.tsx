@@ -496,9 +496,33 @@ function StatusBar() {
   }, []);
   const time = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, "0")}`;
   return (
-    <div className="flex w-full items-center justify-between bg-[#f8fafc] px-5 pb-2.5 pt-[max(10px,env(safe-area-inset-top))] font-en text-sm leading-[1.4]">
-      <span className="font-semibold text-[#101828]">{time}</span>
-      <span className="text-[#667085]">4G · 72%</span>
+    <div
+      aria-hidden
+      className="flex h-[54px] w-full items-center justify-between bg-[#f8fafc] pl-8 pr-7 pt-[max(4px,env(safe-area-inset-top))] text-[#101828]"
+      style={{ fontFamily: '-apple-system, "SF Pro Text", "SF Pro Display", Inter, sans-serif' }}
+    >
+      <span className="w-[54px] text-center text-[17px] font-semibold tracking-[-0.4px]">{time}</span>
+      <div className="flex items-center gap-[7px]">
+        {/* cellular */}
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor">
+          <rect x="0" y="7.5" width="3" height="4.5" rx="0.9" />
+          <rect x="5" y="5" width="3" height="7" rx="0.9" />
+          <rect x="10" y="2.5" width="3" height="9.5" rx="0.9" />
+          <rect x="15" y="0" width="3" height="12" rx="0.9" />
+        </svg>
+        {/* wifi */}
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2.3c2.3 0 4.4.9 6 2.4.1.1.3.1.4 0l1.2-1.2c.1-.1.1-.3 0-.4A11 11 0 0 0 .4 3.1c-.1.1-.1.3 0 .4l1.2 1.2c.1.1.3.1.4 0A8.6 8.6 0 0 1 8 2.3Z" />
+          <path d="M8 6.2c1.3 0 2.5.5 3.4 1.3.1.1.3.1.4 0L13 6.3c.1-.1.1-.3 0-.4a7.3 7.3 0 0 0-10 0c-.1.1-.1.3 0 .4l1.2 1.2c.1.1.3.1.4 0 .9-.8 2.1-1.3 3.4-1.3Z" />
+          <path d="M10.3 9.4c.1-.1.1-.3 0-.4a3.4 3.4 0 0 0-4.6 0c-.1.1-.1.3 0 .4l2.1 2.1c.1.1.3.1.4 0l2.1-2.1Z" />
+        </svg>
+        {/* battery */}
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+          <rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="currentColor" opacity="0.35" />
+          <path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity="0.4" />
+          <rect x="2" y="2" width="14.5" height="9" rx="2.5" fill="currentColor" />
+        </svg>
+      </div>
     </div>
   );
 }
