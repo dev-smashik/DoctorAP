@@ -11,6 +11,19 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+  html,
+  body {
+    overflow-x: hidden;
+  }
   body {
     font-family: var(--font-bn);
     background: #f8fafc;
