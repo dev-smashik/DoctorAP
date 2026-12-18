@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A functional app built from the provided screens, helping users navigate key features and complete tasks in one convenient place.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
